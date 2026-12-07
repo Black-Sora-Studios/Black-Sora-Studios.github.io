@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,103 +8,299 @@
     <title>Black Sora Studios | Where Legends Begin</title>
 
     <style>
-        /* Grunddesign */
+        /* ========================================
+           BLACK SORA STUDIOS
+           OFFICIAL WEBSITE
+           ======================================== */
+
+        :root {
+            --background: #080808;
+            --surface: #141414;
+            --silver: #d8d8d8;
+            --red: #a31621;
+            --text-muted: #aaaaaa;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background: #080808;
-            color: #d8d8d8;
+            background: var(--background);
+            color: var(--silver);
             font-family: Arial, sans-serif;
+            overflow-x: hidden;
         }
 
-        /* Navigation */
-        nav {
+        /* ========================================
+           INTRO ANIMATION
+           ======================================== */
+
+        #intro {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9999;
+
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            padding: 25px 8%;
-            background: #101010;
+            justify-content: center;
+
+            text-align: center;
+
+            transition: opacity 1.2s ease;
         }
 
-        .brand {
-            font-size: 20px;
-            font-weight: bold;
+        #intro.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .intro-logo {
+            width: min(420px, 80vw);
+            max-height: 45vh;
+            object-fit: contain;
+
+            opacity: 0;
+
+            filter:
+                drop-shadow(0 0 15px rgba(163,22,33,0.3));
+
+            animation: logoReveal 3s ease forwards;
+        }
+
+        @keyframes logoReveal {
+
+            0% {
+                opacity: 0;
+                transform: scale(0.85);
+                filter: blur(15px);
+            }
+
+            60% {
+                opacity: 1;
+                filter: blur(0);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter:
+                    drop-shadow(0 0 25px rgba(163,22,33,0.5));
+            }
+        }
+
+        .intro-title {
+            margin-top: 30px;
+            font-size: clamp(20px, 4vw, 40px);
+            letter-spacing: 8px;
+
+            opacity: 0;
+
+            animation: textReveal 2s ease 1.5s forwards;
+        }
+
+        .intro-subtitle {
+            margin-top: 15px;
+
+            color: var(--red);
+
+            letter-spacing: 5px;
+            font-size: 14px;
+
+            opacity: 0;
+
+            animation: textReveal 2s ease 2.3s forwards;
+        }
+
+        @keyframes textReveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skip-intro {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+
+            background: transparent;
+            border: 1px solid #555;
+
+            color: white;
+
+            padding: 12px 20px;
+            cursor: pointer;
+
             letter-spacing: 2px;
         }
 
+        .skip-intro:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        /* ========================================
+           NAVIGATION
+           ======================================== */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 20px 8%;
+
+            background: rgba(10,10,10,0.95);
+            border-bottom: 1px solid #222;
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
         nav a {
-            color: #d8d8d8;
+            color: var(--silver);
             text-decoration: none;
             margin-left: 25px;
-            transition: 0.3s;
+            transition: color 0.3s;
         }
 
         nav a:hover {
-            color: #a31621;
+            color: var(--red);
         }
 
-        /* Hauptbereich */
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+
         .hero {
-            min-height: 85vh;
+            min-height: 90vh;
+
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+
             text-align: center;
-            padding: 30px;
+            padding: 50px 20px;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #25080d 0%,
+                    #080808 65%
+                );
+        }
+
+        .hero-logo {
+            width: min(350px, 75vw);
+            max-height: 300px;
+            object-fit: contain;
+
+            margin-bottom: 30px;
+
+            filter:
+                drop-shadow(0 0 20px rgba(163,22,33,0.25));
         }
 
         .hero h1 {
-            font-size: clamp(36px, 6vw, 76px);
+            font-size: clamp(30px, 6vw, 70px);
             letter-spacing: 6px;
-            margin-bottom: 20px;
         }
 
         .hero p {
-            font-size: 20px;
-            color: #a31621;
-            letter-spacing: 4px;
+            margin-top: 20px;
+
+            color: var(--red);
+            font-size: 18px;
+            letter-spacing: 5px;
         }
 
-        /* Button */
+        /* ========================================
+           BUTTONS
+           ======================================== */
+
         .button {
             display: inline-block;
+
             margin-top: 40px;
             padding: 15px 35px;
-            border: 1px solid #a31621;
+
+            border: 1px solid var(--red);
+
             color: white;
             text-decoration: none;
+
+            letter-spacing: 2px;
+
             transition: 0.3s;
         }
 
         .button:hover {
-            background: #a31621;
-            box-shadow: 0 0 25px #a31621;
+            background: var(--red);
+            box-shadow: 0 0 25px rgba(163,22,33,0.6);
         }
 
-        /* Spielebereich */
-        .games {
+        /* ========================================
+           GAMES SECTION
+           ======================================== */
+
+        .section {
             padding: 100px 8%;
             text-align: center;
-            background: #111;
         }
 
-        .games h2 {
-            font-size: 36px;
+        .section h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            letter-spacing: 4px;
             margin-bottom: 50px;
         }
 
+        .games {
+            background: #101010;
+        }
+
         .game-card {
-            max-width: 500px;
+            max-width: 600px;
             margin: auto;
-            padding: 50px 30px;
-            background: #1b1b1b;
+
+            padding: 60px 35px;
+
+            background: var(--surface);
+
             border: 1px solid #333;
-            border-radius: 10px;
+            border-radius: 12px;
+
+            transition: 0.4s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+
+            border-color: var(--red);
+
+            box-shadow:
+                0 15px 40px rgba(163,22,33,0.15);
         }
 
         .game-card h3 {
@@ -112,18 +309,48 @@
         }
 
         .game-card p {
-            color: #aaa;
-            line-height: 1.7;
+            color: var(--text-muted);
+            line-height: 1.8;
         }
+
+        /* ========================================
+           ABOUT SECTION
+           ======================================== */
+
+        .about {
+            background: #080808;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+
+            color: var(--text-muted);
+            line-height: 2;
+            font-size: 18px;
+        }
+
+        /* ========================================
+           FOOTER
+           ======================================== */
 
         footer {
             text-align: center;
             padding: 40px;
+
+            background: #050505;
+
             color: #777;
+            font-size: 13px;
+            letter-spacing: 2px;
         }
 
-        /* Smartphone */
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+
         @media (max-width: 700px) {
+
             nav {
                 flex-direction: column;
                 gap: 20px;
@@ -131,31 +358,99 @@
 
             nav a {
                 margin: 0 8px;
-                font-size: 13px;
+                font-size: 12px;
             }
 
             .hero h1 {
                 letter-spacing: 2px;
             }
+
+            .intro-title {
+                letter-spacing: 3px;
+            }
+
+            .skip-intro {
+                right: 20px;
+                bottom: 20px;
+            }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .intro-logo,
+            .intro-title,
+            .intro-subtitle {
+                opacity: 1;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- ========================================
+         CINEMATIC INTRO
+         ======================================== -->
+
+    <div id="intro">
+
+        <img
+            src="assets/logos/Black%20Sora%20Studios_LOGO_v4_3t.png"
+            class="intro-logo"
+            alt="Black Sora Studios Logo"
+        >
+
+        <h1 class="intro-title">
+            BLACK SORA STUDIOS
+        </h1>
+
+        <p class="intro-subtitle">
+            WHERE LEGENDS BEGIN.
+        </p>
+
+        <button class="skip-intro" id="skipIntro">
+            SKIP INTRO
+        </button>
+
+    </div>
+
+    <!-- ========================================
+         NAVIGATION
+         ======================================== -->
+
     <nav>
-        <div class="brand">BLACK SORA STUDIOS</div>
+
+        <div class="brand">
+            BLACK SORA STUDIOS
+        </div>
 
         <div>
             <a href="#home">HOME</a>
             <a href="#games">GAMES</a>
             <a href="#about">ABOUT</a>
         </div>
+
     </nav>
 
-    <!-- Hauptbereich -->
+    <!-- ========================================
+         HERO
+         ======================================== -->
+
     <section class="hero" id="home">
+
+        <img
+            src="assets/logos/Black%20Sora%20Studios_LOGO_v4_3t.png"
+            class="hero-logo"
+            alt="Black Sora Studios Logo"
+        >
 
         <h1>BLACK SORA STUDIOS</h1>
 
@@ -167,8 +462,11 @@
 
     </section>
 
-    <!-- Spiele -->
-    <section class="games" id="games">
+    <!-- ========================================
+         GAMES
+         ======================================== -->
+
+    <section class="section games" id="games">
 
         <h2>OUR GAMES</h2>
 
@@ -179,35 +477,104 @@
             <p>
                 Every legend has a beginning.
                 Discover an unforgettable adventure
-                filled with challenges, humor and surprises.
+                filled with challenges, humor
+                and unexpected surprises.
             </p>
 
-            <a href="#about" class="button">
+            <span class="button">
                 COMING SOON
-            </a>
+            </span>
 
         </div>
 
     </section>
 
-    <!-- Studio -->
-    <section class="games" id="about">
+    <!-- ========================================
+         ABOUT
+         ======================================== -->
+
+    <section class="section about" id="about">
 
         <h2>ABOUT BLACK SORA STUDIOS</h2>
 
         <p>
-            An independent game development studio
-            creating unique gaming experiences inspired
-            by anime, creativity and Japanese aesthetics.
+            Black Sora Studios is an independent
+            game development studio creating
+            unforgettable gaming experiences
+            inspired by anime, creativity
+            and Japanese aesthetics.
         </p>
 
     </section>
 
-    <!-- Footer -->
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+
     <footer>
         © 2026 BLACK SORA STUDIOS.
         ALL RIGHTS RESERVED.
     </footer>
+
+    <!-- ========================================
+         INTRO CONTROLLER
+         ======================================== -->
+
+    <script>
+
+        const intro = document.getElementById("intro");
+        const skipButton = document.getElementById("skipIntro");
+
+        let introTimer;
+        let closing = false;
+
+        // Intro beenden und Hauptseite anzeigen
+        function closeIntro() {
+
+            if (closing) return;
+            closing = true;
+
+            clearTimeout(introTimer);
+
+            intro.classList.add("hidden");
+
+            // Intro für diese Browser-Sitzung merken
+            try {
+                sessionStorage.setItem("blackSoraIntroSeen", "true");
+            } catch (error) {
+                // Seite funktioniert auch ohne Session Storage
+            }
+
+            setTimeout(() => {
+                intro.remove();
+            }, 1300);
+        }
+
+        // Intro nur einmal pro Sitzung anzeigen
+        let alreadySeen = false;
+
+        try {
+            alreadySeen =
+                sessionStorage.getItem("blackSoraIntroSeen") === "true";
+        } catch (error) {
+            alreadySeen = false;
+        }
+
+        if (alreadySeen) {
+
+            intro.remove();
+
+        } else {
+
+            // Intro nach 5 Sekunden automatisch beenden
+            introTimer = setTimeout(closeIntro, 5000);
+
+            // Intro manuell überspringen
+            skipButton.addEventListener("click", closeIntro);
+
+        }
+
+    </script>
 
 </body>
 </html>
