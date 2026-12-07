@@ -7,23 +7,36 @@
     <meta name="theme-color" content="#080808">
 
     <meta name="description"
-          content="Black Sora Studios - Independent game development studio. Where Legends Begin.">
+          content="Black Sora Studios - Where Legends Begin.">
 
     <title>Black Sora Studios | Where Legends Begin</title>
 
     <style>
+
         /* ==========================================
            BLACK SORA STUDIOS
-           JAPANESE NIGHT V2
+           JAPANESE NIGHT V3
+           SILVER MOON / BLOOD MOON EDITION
            ========================================== */
 
         :root {
             --black: #080808;
             --surface: #141414;
             --silver: #d8d8d8;
-            --red: #a31621;
-            --red-light: #e14a59;
             --muted: #aaaaaa;
+
+            /* Standard: Silver Moon */
+            --accent: #c5cad5;
+            --accent-light: #eef0f5;
+            --accent-glow: rgba(210, 220, 240, 0.3);
+        }
+
+        /* Blood-Moon-Farben */
+
+        body.blood-moon {
+            --accent: #a31621;
+            --accent-light: #e14a59;
+            --accent-glow: rgba(190, 20, 45, 0.5);
         }
 
         * {
@@ -39,7 +52,9 @@
         body {
             background: var(--black);
             color: var(--silver);
+
             font-family: Arial, Helvetica, sans-serif;
+
             overflow-x: hidden;
         }
 
@@ -55,15 +70,18 @@
         #intro {
             position: fixed;
             inset: 0;
+
             z-index: 9999;
 
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
 
             padding: 30px;
+
             text-align: center;
+
             background: #000;
 
             transition:
@@ -80,13 +98,16 @@
         .intro-logo {
             width: min(650px, 90vw);
             max-height: 50vh;
+
             object-fit: contain;
+
             opacity: 0;
 
             animation: logoReveal 3s ease forwards;
         }
 
         @keyframes logoReveal {
+
             0% {
                 opacity: 0;
                 transform: scale(.8);
@@ -103,34 +124,42 @@
                 transform: scale(1);
 
                 filter:
-                    brightness(1.2)
-                    contrast(1.4)
                     drop-shadow(
-                        0 0 30px rgba(180,20,40,.6)
+                        0 0 25px var(--accent-glow)
                     );
             }
         }
 
         .intro-title {
             margin-top: 25px;
+
             font-size: clamp(22px, 4vw, 42px);
+
             letter-spacing: 7px;
+
             opacity: 0;
 
-            animation: textReveal 2s ease 1.5s forwards;
+            animation:
+                textReveal 2s ease 1.5s forwards;
         }
 
         .intro-subtitle {
             margin-top: 15px;
-            color: var(--red-light);
+
+            color: var(--accent-light);
+
             letter-spacing: 5px;
+
             font-size: 14px;
+
             opacity: 0;
 
-            animation: textReveal 2s ease 2.3s forwards;
+            animation:
+                textReveal 2s ease 2.3s forwards;
         }
 
         @keyframes textReveal {
+
             from {
                 opacity: 0;
                 transform: translateY(20px);
@@ -144,22 +173,26 @@
 
         .skip-intro {
             position: absolute;
+
             right: 35px;
             bottom: 35px;
 
             padding: 12px 22px;
+
             background: transparent;
+
             border: 1px solid #555;
+
             color: white;
 
             letter-spacing: 2px;
+
             cursor: pointer;
-            transition: .3s;
         }
 
         .skip-intro:hover {
-            border-color: var(--red);
-            color: var(--red-light);
+            border-color: var(--accent);
+            color: var(--accent-light);
         }
 
         /* ==========================================
@@ -169,40 +202,145 @@
         nav {
             position: sticky;
             top: 0;
+
             z-index: 100;
 
             display: flex;
             justify-content: space-between;
             align-items: center;
 
-            padding: 22px 8%;
+            gap: 25px;
 
-            background: rgba(8,8,8,.96);
+            padding: 20px 6%;
+
+            background: rgba(8, 8, 8, .96);
+
             border-bottom: 1px solid #292929;
+
             backdrop-filter: blur(12px);
         }
 
         .brand {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
             letter-spacing: 3px;
+
+            white-space: nowrap;
         }
 
         .nav-links {
             display: flex;
-            gap: 28px;
+            align-items: center;
+
+            gap: 25px;
         }
 
         .nav-links a {
             color: var(--silver);
+
             text-decoration: none;
-            font-size: 13px;
+
+            font-size: 12px;
             letter-spacing: 2px;
+
             transition: color .3s;
         }
 
         .nav-links a:hover {
-            color: var(--red-light);
+            color: var(--accent-light);
+        }
+
+        /* ==========================================
+           MOON THEME SWITCHER
+           ========================================== */
+
+        .moon-switcher {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 10px;
+
+            white-space: nowrap;
+        }
+
+        .moon-label {
+            font-size: 18px;
+        }
+
+        .theme-switch {
+            position: relative;
+
+            display: inline-block;
+
+            width: 60px;
+            height: 30px;
+
+            cursor: pointer;
+        }
+
+        .theme-switch input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+
+            opacity: 0;
+
+            cursor: pointer;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+
+            background: #333;
+
+            border: 1px solid #777;
+
+            border-radius: 30px;
+
+            pointer-events: none;
+
+            transition:
+                background .5s,
+                border-color .5s;
+        }
+
+        .slider::before {
+            content: "";
+
+            position: absolute;
+
+            width: 22px;
+            height: 22px;
+
+            left: 3px;
+            bottom: 3px;
+
+            background: #e8e8e8;
+
+            border-radius: 50%;
+
+            transition:
+                transform .5s,
+                background .5s;
+        }
+
+        .theme-switch input:checked + .slider {
+            background: #75121e;
+
+            border-color: #a31621;
+        }
+
+        .theme-switch input:checked + .slider::before {
+            transform: translateX(30px);
+
+            background: #e14a59;
+        }
+
+        .theme-switch input:focus-visible + .slider {
+            outline: 2px solid white;
+            outline-offset: 4px;
         }
 
         /* ==========================================
@@ -211,6 +349,7 @@
 
         .hero {
             position: relative;
+
             isolation: isolate;
 
             min-height: 92vh;
@@ -218,14 +357,28 @@
 
             display: flex;
             flex-direction: column;
+
             align-items: center;
             justify-content: center;
 
             overflow: hidden;
 
             padding: 90px 20px 120px;
+
             text-align: center;
 
+            background:
+                radial-gradient(
+                    ellipse at 50% 42%,
+                    #191b24 0%,
+                    #0d0e14 42%,
+                    #080808 85%
+                );
+
+            transition: background 1s;
+        }
+
+        body.blood-moon .hero {
             background:
                 radial-gradient(
                     ellipse at 50% 42%,
@@ -236,102 +389,78 @@
         }
 
         /* ==========================================
-           RED MOON V2
-           Mehr Tiefe und dezente Textur
+           MOON CONTAINER
            ========================================== */
 
-        .moon {
+        .moon-container {
             position: absolute;
 
             top: 9%;
             left: 50%;
 
             width: clamp(280px, 38vw, 520px);
+
             aspect-ratio: 1;
 
             transform: translateX(-50%);
-            border-radius: 50%;
 
-            background:
-                radial-gradient(
-                    ellipse at 28% 30%,
-                    rgba(255,170,150,.13) 0%,
-                    transparent 24%
-                ),
-                radial-gradient(
-                    ellipse at 68% 63%,
-                    rgba(45,0,10,.18) 0%,
-                    transparent 29%
-                ),
-                radial-gradient(
-                    ellipse at 43% 78%,
-                    rgba(255,120,110,.09) 0%,
-                    transparent 20%
-                ),
-                radial-gradient(
-                    circle at 35% 30%,
-                    #e75b61 0%,
-                    #c62d3a 35%,
-                    #8e1425 72%,
-                    #430711 100%
-                );
-
-            box-shadow:
-                0 0 70px rgba(190,20,45,.4),
-                0 0 160px rgba(160,10,35,.22),
-                0 0 260px rgba(130,10,30,.12);
-
-            opacity: .9;
             z-index: -4;
 
-            animation: moonPulse 9s ease-in-out infinite;
+            border-radius: 50%;
         }
 
-        /* Dezente Mondoberfläche */
+        /* Beide Mondbilder liegen übereinander */
 
-        .moon::after {
-            content: "";
-
+        .moon-image {
             position: absolute;
+
             inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
 
             border-radius: 50%;
 
-            background:
-                radial-gradient(
-                    ellipse at 35% 45%,
-                    rgba(65,0,15,.12) 0 8%,
-                    transparent 9%
-                ),
-                radial-gradient(
-                    ellipse at 65% 32%,
-                    rgba(65,0,15,.1) 0 6%,
-                    transparent 7%
-                ),
-                radial-gradient(
-                    ellipse at 55% 72%,
-                    rgba(65,0,15,.1) 0 12%,
-                    transparent 13%
-                );
-
-            pointer-events: none;
+            transition:
+                opacity 1.2s ease;
         }
 
-        @keyframes moonPulse {
-            0%, 100% {
-                opacity: .85;
-                filter: brightness(1);
-            }
+        /* Silver Moon ist standardmässig sichtbar */
 
-            50% {
-                opacity: 1;
-                filter: brightness(1.08);
-            }
+        .silver-moon-image {
+            opacity: 1;
+
+            filter:
+                drop-shadow(
+                    0 0 45px rgba(210,220,240,.3)
+                );
+        }
+
+        /* Blood Moon ist zunächst unsichtbar */
+
+        .blood-moon-image {
+            opacity: 0;
+
+            filter:
+                drop-shadow(
+                    0 0 60px rgba(190,20,45,.45)
+                );
+        }
+
+        /* Theme-Wechsel */
+
+        body.blood-moon .silver-moon-image {
+            opacity: 0;
+        }
+
+        body.blood-moon .blood-moon-image {
+            opacity: 1;
         }
 
         /* ==========================================
-           TORII GATE V2
-           Höher und deutlicher sichtbar
+           TORII GATE
            ========================================== */
 
         .torii {
@@ -345,16 +474,15 @@
 
             transform: translateX(-50%);
 
-            opacity: .72;
+            opacity: .65;
+
             z-index: -2;
 
             filter:
                 drop-shadow(
-                    0 0 18px rgba(150,15,35,.3)
+                    0 0 18px var(--accent-glow)
                 );
         }
-
-        /* Oberer geschwungener Balken */
 
         .torii-top {
             position: absolute;
@@ -365,15 +493,10 @@
             width: 100%;
             height: 26px;
 
-            background: #21080d;
+            background: #17151b;
 
             border-radius: 50% 50% 10% 10%;
-
-            box-shadow:
-                0 3px 12px rgba(160,20,40,.2);
         }
-
-        /* Zweiter Querbalken */
 
         .torii-top::after {
             content: "";
@@ -386,10 +509,8 @@
             width: 90%;
             height: 17px;
 
-            background: #1c070b;
+            background: #17151b;
         }
-
-        /* Torii-Säulen */
 
         .torii-left,
         .torii-right {
@@ -403,9 +524,9 @@
             background:
                 linear-gradient(
                     90deg,
-                    #120508,
-                    #300b12,
-                    #140508
+                    #080808,
+                    #29232c,
+                    #080808
                 );
         }
 
@@ -419,8 +540,6 @@
             transform: rotate(-2deg);
         }
 
-        /* Mittlerer Querbalken */
-
         .torii-cross {
             position: absolute;
 
@@ -430,11 +549,11 @@
             width: 62%;
             height: 20px;
 
-            background: #21080d;
+            background: #17151b;
         }
 
         /* ==========================================
-           MOVING CLOUDS V2
+           MOVING CLOUDS
            ========================================== */
 
         .cloud {
@@ -448,7 +567,7 @@
             background:
                 radial-gradient(
                     ellipse at center,
-                    rgba(8,5,12,.85) 0%,
+                    rgba(8,5,12,.85),
                     rgba(25,8,17,.5) 40%,
                     transparent 75%
                 );
@@ -456,9 +575,11 @@
             filter: blur(25px);
 
             pointer-events: none;
+
             z-index: -3;
 
-            animation: cloudMove 38s linear infinite;
+            animation:
+                cloudMove 38s linear infinite;
         }
 
         .cloud-one {
@@ -471,6 +592,7 @@
             left: -60%;
 
             opacity: .7;
+
             animation-duration: 52s;
             animation-delay: -24s;
         }
@@ -480,11 +602,13 @@
             left: -65%;
 
             opacity: .55;
+
             animation-duration: 65s;
             animation-delay: -36s;
         }
 
         @keyframes cloudMove {
+
             from {
                 transform: translateX(0);
             }
@@ -495,7 +619,7 @@
         }
 
         /* ==========================================
-           CHERRY BLOSSOMS V2
+           CHERRY BLOSSOMS
            ========================================== */
 
         #petal-container {
@@ -503,6 +627,7 @@
             inset: 0;
 
             overflow: hidden;
+
             pointer-events: none;
 
             z-index: 3;
@@ -510,6 +635,7 @@
 
         .petal {
             position: absolute;
+
             top: -30px;
 
             width: 12px;
@@ -528,10 +654,12 @@
 
             pointer-events: none;
 
-            animation: petalFall linear infinite;
+            animation:
+                petalFall linear infinite;
         }
 
         @keyframes petalFall {
+
             0% {
                 transform:
                     translate3d(0,-30px,0)
@@ -552,10 +680,6 @@
                 opacity: .65;
             }
 
-            90% {
-                opacity: .6;
-            }
-
             100% {
                 transform:
                     translate3d(130px,105vh,0)
@@ -566,11 +690,12 @@
         }
 
         /* ==========================================
-           HERO CONTENT V2
+           HERO CONTENT
            ========================================== */
 
         .hero-content {
             position: relative;
+
             z-index: 5;
 
             display: flex;
@@ -581,31 +706,57 @@
             max-width: 900px;
         }
 
-        /* Originales Studio-Logo */
+        /* Logo-Container für Überblendung */
 
-        .hero-logo {
-            display: block;
+        .hero-logo-container {
+            position: relative;
 
             width: min(620px, 90vw);
-            max-height: 360px;
 
-            height: auto;
-            object-fit: contain;
+            height: 360px;
 
             margin-bottom: 20px;
+        }
 
-            filter:
-                brightness(1.2)
-                contrast(1.4)
-                drop-shadow(
-                    0 0 25px rgba(180,20,40,.45)
-                );
+        .hero-logo {
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            transition:
+                opacity 1s ease;
 
             animation:
                 heroFloat 6s ease-in-out infinite;
         }
 
+        /* Standard: Schwarzes Logo */
+
+        .logo-black {
+            opacity: 1;
+        }
+
+        .logo-silver {
+            opacity: 0;
+        }
+
+        /* Blood Moon: Silbernes Logo */
+
+        body.blood-moon .logo-black {
+            opacity: 0;
+        }
+
+        body.blood-moon .logo-silver {
+            opacity: 1;
+        }
+
         @keyframes heroFloat {
+
             0%, 100% {
                 transform: translateY(0);
             }
@@ -615,18 +766,24 @@
             }
         }
 
-        /* Slogan statt doppeltem Studionamen */
+        /* ==========================================
+           SLOGAN
+           ========================================== */
 
         .hero-subtitle {
             margin-top: 15px;
 
-            color: #f06a78;
+            color: var(--accent-light);
 
-            font-size: clamp(14px, 2vw, 19px);
+            font-size:
+                clamp(14px, 2vw, 19px);
+
             letter-spacing: 6px;
 
             text-shadow:
-                0 0 20px rgba(163,22,33,.5);
+                0 0 20px var(--accent-glow);
+
+            transition: color .5s;
         }
 
         /* ==========================================
@@ -639,9 +796,12 @@
             margin-top: 42px;
             padding: 17px 40px;
 
-            border: 1px solid var(--red);
+            border:
+                1px solid var(--accent);
 
-            background: rgba(0,0,0,.6);
+            background:
+                rgba(0,0,0,.6);
+
             color: white;
 
             text-decoration: none;
@@ -652,16 +812,18 @@
             transition:
                 background .3s,
                 box-shadow .3s,
-                transform .3s;
+                transform .3s,
+                border-color .3s;
         }
 
         .button:hover {
-            background: var(--red);
+            background: var(--accent);
 
             box-shadow:
-                0 0 30px rgba(163,22,33,.6);
+                0 0 30px var(--accent-glow);
 
-            transform: translateY(-3px);
+            transform:
+                translateY(-3px);
         }
 
         .scroll-hint {
@@ -678,19 +840,6 @@
             letter-spacing: 3px;
 
             z-index: 5;
-
-            animation:
-                scrollPulse 2s ease-in-out infinite;
-        }
-
-        @keyframes scrollPulse {
-            0%, 100% {
-                opacity: .4;
-            }
-
-            50% {
-                opacity: 1;
-            }
         }
 
         /* ==========================================
@@ -699,21 +848,28 @@
 
         .section {
             padding: 110px 8%;
+
             text-align: center;
+
             scroll-margin-top: 90px;
         }
 
         .section h2 {
-            font-size: clamp(28px, 4vw, 42px);
+            font-size:
+                clamp(28px, 4vw, 42px);
+
             letter-spacing: 4px;
+
             margin-bottom: 45px;
         }
 
         .section-description {
             max-width: 700px;
+
             margin: 0 auto 50px;
 
             color: var(--muted);
+
             line-height: 1.8;
         }
 
@@ -744,6 +900,7 @@
             background: var(--surface);
 
             border: 1px solid #333;
+
             border-radius: 12px;
 
             padding: 60px 35px;
@@ -757,20 +914,23 @@
         .game-card:hover {
             transform: translateY(-8px);
 
-            border-color: var(--red);
+            border-color: var(--accent);
 
             box-shadow:
-                0 15px 40px rgba(163,22,33,.15);
+                0 15px 40px var(--accent-glow);
         }
 
         .game-card h3 {
             font-size: 26px;
+
             margin-bottom: 25px;
+
             letter-spacing: 2px;
         }
 
         .game-card p {
             color: var(--muted);
+
             line-height: 1.8;
         }
 
@@ -796,9 +956,11 @@
 
         .about p {
             max-width: 750px;
+
             margin: auto;
 
             color: var(--muted);
+
             font-size: 18px;
             line-height: 2;
         }
@@ -826,17 +988,34 @@
            MOBILE
            ========================================== */
 
+        @media (max-width: 900px) {
+
+            nav {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .brand {
+                width: 100%;
+
+                text-align: center;
+            }
+        }
+
         @media (max-width: 700px) {
 
             nav {
-                flex-direction: column;
-                gap: 20px;
+                gap: 18px;
+
                 padding: 20px;
             }
 
             .nav-links {
                 gap: 18px;
+
                 flex-wrap: wrap;
+
                 justify-content: center;
             }
 
@@ -846,28 +1025,33 @@
 
             .hero {
                 min-height: 85svh;
+
                 padding: 80px 15px 100px;
             }
 
-            .moon {
+            .moon-container {
                 top: 15%;
+
                 width: 75vw;
             }
 
             .torii {
                 width: 110vw;
+
                 height: 250px;
+
                 bottom: 8%;
-                opacity: .55;
             }
 
-            .hero-logo {
+            .hero-logo-container {
                 width: 90vw;
-                max-height: 280px;
+
+                height: 280px;
             }
 
             .hero-subtitle {
                 font-size: 13px;
+
                 letter-spacing: 3px;
             }
 
@@ -927,7 +1111,7 @@
     <div id="intro">
 
         <img
-            src="assets/logos/Black%20Sora%20Studios_LOGO_v4_3t.png"
+            src="assets/logos/logo-black.png"
             class="intro-logo"
             alt="Black Sora Studios Logo"
         >
@@ -961,9 +1145,39 @@
         </div>
 
         <div class="nav-links">
+
             <a href="#home">HOME</a>
+
             <a href="#games">GAMES</a>
+
             <a href="#about">ABOUT</a>
+
+        </div>
+
+        <!-- MOON THEME SWITCHER -->
+
+        <div class="moon-switcher">
+
+            <span class="moon-label" aria-hidden="true">
+                🌕
+            </span>
+
+            <label class="theme-switch">
+
+                <input
+                    type="checkbox"
+                    id="moonToggle"
+                    aria-label="Switch between Silver Moon and Blood Moon"
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+            <span class="moon-label" aria-hidden="true">
+                🔴
+            </span>
+
         </div>
 
     </nav>
@@ -971,18 +1185,38 @@
     <main>
 
         <!-- ==================================
-             JAPANESE NIGHT HERO V2
+             JAPANESE NIGHT HERO
              ================================== -->
 
         <section class="hero" id="home">
 
-            <!-- Roter Mond -->
-            <div
-                class="moon"
-                aria-hidden="true"
-            ></div>
+            <!-- ==================================
+                 MOON IMAGES
+                 ================================== -->
 
-            <!-- Bewegende Wolken -->
+            <div
+                class="moon-container"
+                aria-hidden="true"
+            >
+
+                <img
+                    src="assets/backgrounds/silver-moon.png"
+                    class="moon-image silver-moon-image"
+                    alt=""
+                >
+
+                <img
+                    src="assets/backgrounds/blood-moon.png"
+                    class="moon-image blood-moon-image"
+                    alt=""
+                >
+
+            </div>
+
+            <!-- ==================================
+                 MOVING CLOUDS
+                 ================================== -->
+
             <div
                 class="cloud cloud-one"
                 aria-hidden="true"
@@ -998,41 +1232,63 @@
                 aria-hidden="true"
             ></div>
 
-            <!-- Japanisches Torii -->
+            <!-- ==================================
+                 TORII GATE
+                 ================================== -->
+
             <div
                 class="torii"
                 aria-hidden="true"
             >
 
                 <div class="torii-top"></div>
+
                 <div class="torii-left"></div>
+
                 <div class="torii-right"></div>
+
                 <div class="torii-cross"></div>
 
             </div>
 
-            <!-- Kirschblüten -->
+            <!-- ==================================
+                 CHERRY BLOSSOMS
+                 ================================== -->
+
             <div
                 id="petal-container"
                 aria-hidden="true"
             ></div>
 
-            <!-- Hauptinhalt -->
+            <!-- ==================================
+                 HERO CONTENT
+                 ================================== -->
+
             <div class="hero-content">
 
-                <!-- Originales Logo -->
-                <img
-                    src="assets/logos/Black%20Sora%20Studios_LOGO_v4_3t.png"
-                    class="hero-logo"
-                    alt="Black Sora Studios"
-                >
+                <!-- Beide Logos liegen übereinander -->
 
-                <!-- Nur noch der Slogan -->
+                <div class="hero-logo-container">
+
+                    <img
+                        src="assets/logos/logo-black.png"
+                        class="hero-logo logo-black"
+                        alt="Black Sora Studios"
+                    >
+
+                    <img
+                        src="assets/logos/logo-silver.png"
+                        class="hero-logo logo-silver"
+                        alt=""
+                        aria-hidden="true"
+                    >
+
+                </div>
+
                 <p class="hero-subtitle">
                     WHERE LEGENDS BEGIN.
                 </p>
 
-                <!-- Gaming Button -->
                 <a
                     href="#games"
                     class="button"
@@ -1154,6 +1410,99 @@
     <script>
 
         /* ======================================
+           MOON THEME CONTROLLER
+           ====================================== */
+
+        const moonToggle =
+            document.getElementById("moonToggle");
+
+        const introLogo =
+            document.querySelector(".intro-logo");
+
+        const logoBlack =
+            "assets/logos/logo-black.png";
+
+        const logoSilver =
+            "assets/logos/logo-silver.png";
+
+        /*
+         * false = Silver Moon
+         * true  = Blood Moon
+         */
+
+        function setMoonTheme(bloodMoon) {
+
+            document.body.classList.toggle(
+                "blood-moon",
+                bloodMoon
+            );
+
+            moonToggle.checked = bloodMoon;
+
+            /*
+             * Intro-Logo passend zum Theme wechseln.
+             * Die Hero-Logos wechseln über CSS.
+             */
+
+            introLogo.src = bloodMoon
+                ? logoSilver
+                : logoBlack;
+
+            /*
+             * Theme speichern.
+             */
+
+            try {
+
+                localStorage.setItem(
+                    "blackSoraMoonTheme",
+                    bloodMoon ? "blood" : "silver"
+                );
+
+            } catch (error) {
+
+                console.warn(
+                    "Theme preference could not be saved."
+                );
+
+            }
+        }
+
+        /*
+         * Gespeichertes Theme laden.
+         */
+
+        let savedTheme = "silver";
+
+        try {
+
+            savedTheme =
+                localStorage.getItem(
+                    "blackSoraMoonTheme"
+                ) || "silver";
+
+        } catch (error) {
+
+            savedTheme = "silver";
+
+        }
+
+        setMoonTheme(savedTheme === "blood");
+
+        /*
+         * Regler bedienen.
+         */
+
+        moonToggle.addEventListener(
+            "change",
+            function () {
+
+                setMoonTheme(this.checked);
+
+            }
+        );
+
+        /* ======================================
            CINEMATIC INTRO CONTROLLER
            ====================================== */
 
@@ -1177,30 +1526,44 @@
             intro.classList.add("hidden");
 
             try {
+
                 sessionStorage.setItem(
                     "blackSoraIntroSeen",
                     "true"
                 );
+
             } catch (error) {
+
                 console.warn(
                     "Session storage unavailable."
                 );
+
             }
 
             setTimeout(() => {
+
                 intro.remove();
+
             }, 1300);
         }
+
+        /*
+         * Intro nur einmal pro Sitzung anzeigen.
+         */
 
         let alreadySeen = false;
 
         try {
+
             alreadySeen =
                 sessionStorage.getItem(
                     "blackSoraIntroSeen"
                 ) === "true";
+
         } catch (error) {
+
             alreadySeen = false;
+
         }
 
         if (alreadySeen) {
@@ -1220,7 +1583,7 @@
         }
 
         /* ======================================
-           CHERRY BLOSSOM GENERATOR V2
+           CHERRY BLOSSOM GENERATOR
            ====================================== */
 
         const petalContainer =
@@ -1234,9 +1597,8 @@
             ).matches;
 
         /*
-         * Erzeugt unterschiedlich grosse Blüten.
-         * Jede Blüte erhält eine eigene Position,
-         * Geschwindigkeit und Verzögerung.
+         * Erzeugt unterschiedlich grosse Blüten
+         * mit zufälligen Geschwindigkeiten.
          */
 
         function createPetals() {
@@ -1264,9 +1626,6 @@
                 const size =
                     6 + Math.random() * 12;
 
-                const opacity =
-                    .35 + Math.random() * .5;
-
                 petal.style.left =
                     left + "%";
 
@@ -1275,9 +1634,6 @@
 
                 petal.style.height =
                     size * 1.4 + "px";
-
-                petal.style.opacity =
-                    opacity;
 
                 petal.style.animationDuration =
                     duration + "s";
@@ -1292,22 +1648,21 @@
         createPetals();
 
         /* ======================================
-           LOGO ERROR HANDLING
+           IMAGE ERROR HANDLING
            ====================================== */
 
         document.querySelectorAll(
-            ".intro-logo, .hero-logo"
-        ).forEach((logo) => {
+            ".intro-logo, .hero-logo, .moon-image"
+        ).forEach((image) => {
 
-            logo.addEventListener(
+            image.addEventListener(
                 "error",
                 () => {
 
                     console.warn(
-                        "Studio logo could not be loaded."
+                        "Image could not be loaded:",
+                        image.src
                     );
-
-                    logo.style.display = "none";
 
                 }
             );
