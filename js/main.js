@@ -1,61 +1,146 @@
-/* ==========================================
+/* =========================================================
    BLACK SORA STUDIOS
-   MAIN.JS - VERSION 7.1
+   MAIN JAVASCRIPT CONTROLLER
+   VERSION 8.0
+
+   Datei: js/main.js
 
    Funktionen:
-   - Silver Moon / Blood Moon
-   - Theme speichern
-   - Intro-Logo wechseln
-   - Kirschblüten erzeugen
-   - Trailer- und Download-Dialog
-   - Tastatursteuerung
-   - Bildfehler erkennen
+   1. Silver Moon / Blood Moon
+   2. Theme speichern und wiederherstellen
+   3. Studio-Logo wechseln
+   4. Kirschblüten erzeugen
+   5. Life of Dawit Trailer
+   6. Life of Dawit Download
+   7. LOD Origins Trailer
+   8. LOD Origins Download
+   9. Dialogfenster und Tastatursteuerung
+   10. Bildfehler erkennen
 
    Die Introanimation wird separat
    durch js/intro.js gesteuert.
-   ========================================== */
+   ========================================================= */
 
 "use strict";
 
-/* ==========================================
-   KONFIGURATION
-   ========================================== */
+
+/* =========================================================
+   1. CONFIGURATION
+   ========================================================= */
 
 const BLACK_SORA_CONFIG = {
 
+    /* -----------------------------------------
+       ORIGINAL STUDIO LOGOS
+       ----------------------------------------- */
+
     logos: {
+
         black:
             "assets/logos/Black%20Sora%20Studios_LOGO_v4_4t.png",
 
         silver:
             "assets/logos/Black%20Sora%20Studios_LOGO_v4_3t.png"
+
     },
 
-    themeStorageKey: "blackSoraMoonTheme",
+    /* -----------------------------------------
+       MOON THEME
+       ----------------------------------------- */
 
-    petalCount: 30
+    theme: {
+
+        storageKey:
+            "blackSoraMoonTheme",
+
+        defaultTheme:
+            "silver"
+
+    },
+
+    /* -----------------------------------------
+       CHERRY BLOSSOMS
+       ----------------------------------------- */
+
+    petals: {
+
+        count: 30,
+
+        minimumSize: 6,
+
+        maximumSize: 18,
+
+        minimumDuration: 10,
+
+        maximumDuration: 24,
+
+        maximumDelay: 24
+
+    },
+
+    /* -----------------------------------------
+       GAME INFORMATION
+       ----------------------------------------- */
+
+    games: {
+
+        lod: {
+
+            name: "Life of Dawit",
+
+            version: "1.0",
+
+            status: "Completed"
+
+        },
+
+        origins: {
+
+            name: "Life of Dawit: Origins",
+
+            status: "In Development"
+
+        }
+
+    }
+
 };
 
-/* ==========================================
-   HAUPTFUNKTION
-   ========================================== */
+
+/* =========================================================
+   2. MAIN INITIALIZATION
+   ========================================================= */
 
 function initializeBlackSoraStudios() {
 
-    console.log(
-        "[Black Sora Studios] main.js loaded successfully."
+    console.info(
+        "[Black Sora Studios] Initializing V8..."
     );
 
+    /*
+     * Alle Website-Funktionen starten.
+     *
+     * Jede Funktion ist unabhängig.
+     */
+
     initializeMoonTheme();
+
     initializeCherryBlossoms();
+
     initializeGameModal();
+
     initializeImageErrorHandling();
+
+    console.info(
+        "[Black Sora Studios] V8 initialized successfully."
+    );
 
 }
 
-/* ==========================================
-   1. MOON THEME
-   ========================================== */
+
+/* =========================================================
+   3. MOON THEME CONTROLLER
+   ========================================================= */
 
 function initializeMoonTheme() {
 
@@ -65,23 +150,64 @@ function initializeMoonTheme() {
     const introLogo =
         document.getElementById("introLogo");
 
+    /*
+     * Prüfen, ob der Theme-Regler vorhanden ist.
+     */
+
     if (!moonToggle) {
-        console.warn("Moon toggle not found.");
+
+        console.warn(
+            "[Black Sora Studios] Moon toggle not found."
+        );
+
         return;
+
     }
+
+    /*
+     * Doppelte Initialisierung verhindern.
+     */
+
+    if (
+        moonToggle.dataset.initialized === "true"
+    ) {
+
+        return;
+
+    }
+
+    moonToggle.dataset.initialized = "true";
+
+
+    /* =====================================================
+       APPLY MOON THEME
+       ===================================================== */
 
     function applyMoonTheme(bloodMoon) {
 
-        // Theme-Klasse wechseln
+        /*
+         * false = Silver Moon
+         * true  = Blood Moon
+         */
+
         document.body.classList.toggle(
             "blood-moon",
             bloodMoon
         );
 
-        // Regler synchronisieren
+        /*
+         * Regler synchronisieren.
+         */
+
         moonToggle.checked = bloodMoon;
 
-        // Intro-Logo wechseln
+        /*
+         * Intro-Logo wechseln.
+         *
+         * Die beiden Hero-Logos werden
+         * automatisch über CSS gewechselt.
+         */
+
         if (introLogo) {
 
             const selectedLogo = bloodMoon
@@ -89,115 +215,241 @@ function initializeMoonTheme() {
                 : BLACK_SORA_CONFIG.logos.black;
 
             if (
-                introLogo.getAttribute("src") !== selectedLogo
+                introLogo.getAttribute("src")
+                !== selectedLogo
             ) {
+
                 introLogo.src = selectedLogo;
+
             }
+
         }
 
-        // Auswahl speichern
+        /*
+         * Theme im Browser speichern.
+         */
+
         try {
+
             localStorage.setItem(
-                BLACK_SORA_CONFIG.themeStorageKey,
+                BLACK_SORA_CONFIG.theme.storageKey,
                 bloodMoon ? "blood" : "silver"
             );
+
         } catch (error) {
+
             console.warn(
-                "Theme could not be saved.",
+                "[Black Sora Studios] Theme preference could not be saved.",
                 error
             );
+
         }
+
     }
 
-    // Gespeichertes Theme laden
-    let savedTheme = "silver";
+
+    /* =====================================================
+       LOAD SAVED THEME
+       ===================================================== */
+
+    let savedTheme =
+        BLACK_SORA_CONFIG.theme.defaultTheme;
 
     try {
-        savedTheme =
+
+        const storedTheme =
             localStorage.getItem(
-                BLACK_SORA_CONFIG.themeStorageKey
-            ) || "silver";
+                BLACK_SORA_CONFIG.theme.storageKey
+            );
+
+        if (
+            storedTheme === "silver" ||
+            storedTheme === "blood"
+        ) {
+
+            savedTheme = storedTheme;
+
+        }
+
     } catch (error) {
-        console.warn("Local storage unavailable.");
+
+        console.warn(
+            "[Black Sora Studios] Local storage unavailable."
+        );
+
     }
 
-    applyMoonTheme(savedTheme === "blood");
+    /*
+     * Gespeicherte Auswahl anwenden.
+     */
 
-    // Regler aktivieren
+    applyMoonTheme(
+        savedTheme === "blood"
+    );
+
+
+    /* =====================================================
+       THEME SWITCH EVENT
+       ===================================================== */
+
     moonToggle.addEventListener(
         "change",
         function () {
-            applyMoonTheme(this.checked);
+
+            applyMoonTheme(
+                this.checked
+            );
+
         }
     );
+
 }
 
-/* ==========================================
-   2. KIRSCHBLÜTEN
-   ========================================== */
+
+/* =========================================================
+   4. CHERRY BLOSSOM GENERATOR
+   ========================================================= */
 
 function initializeCherryBlossoms() {
 
-    const container =
-        document.getElementById("petal-container");
+    const petalContainer =
+        document.getElementById(
+            "petal-container"
+        );
 
-    if (!container) {
-        console.warn("Petal container not found.");
+    /*
+     * Container prüfen.
+     */
+
+    if (!petalContainer) {
+
+        console.warn(
+            "[Black Sora Studios] Petal container not found."
+        );
+
         return;
+
     }
 
-    // Doppelte Initialisierung verhindern
-    if (container.dataset.initialized === "true") {
+    /*
+     * Doppelte Kirschblüten verhindern.
+     */
+
+    if (
+        petalContainer.dataset.initialized === "true"
+    ) {
+
         return;
+
     }
 
-    // Barrierefreiheit berücksichtigen
+    /*
+     * Reduzierte Animationen berücksichtigen.
+     */
+
     const reducedMotion =
         window.matchMedia(
             "(prefers-reduced-motion: reduce)"
         ).matches;
 
     if (reducedMotion) {
+
         console.info(
-            "Cherry blossoms disabled: reduced motion."
+            "[Black Sora Studios] Cherry blossoms disabled because reduced motion is enabled."
         );
+
         return;
+
     }
 
-    container.dataset.initialized = "true";
+    petalContainer.dataset.initialized = "true";
+
+
+    /* =====================================================
+       RANDOM NUMBER HELPER
+       ===================================================== */
+
+    function randomBetween(minimum, maximum) {
+
+        return minimum +
+            Math.random() * (maximum - minimum);
+
+    }
+
+
+    /* =====================================================
+       CREATE CHERRY BLOSSOMS
+       ===================================================== */
+
+    const settings =
+        BLACK_SORA_CONFIG.petals;
 
     const fragment =
         document.createDocumentFragment();
 
     for (
         let i = 0;
-        i < BLACK_SORA_CONFIG.petalCount;
+        i < settings.count;
         i++
     ) {
+
+        /*
+         * Neue Kirschblüte erstellen.
+         */
 
         const petal =
             document.createElement("span");
 
         petal.className = "petal";
 
-        // Zufällige Position
-        const left = Math.random() * 100;
+        /*
+         * Zufällige horizontale Position.
+         */
 
-        // Unterschiedliche Geschwindigkeiten
+        const left =
+            randomBetween(0, 100);
+
+        /*
+         * Unterschiedliche Fallgeschwindigkeiten.
+         */
+
         const duration =
-            10 + Math.random() * 14;
+            randomBetween(
+                settings.minimumDuration,
+                settings.maximumDuration
+            );
 
-        // Blüten sofort über den Bildschirm verteilen
+        /*
+         * Negative Verzögerung sorgt dafür,
+         * dass die Blüten bereits beim Laden
+         * über den Bildschirm verteilt sind.
+         */
+
         const delay =
-            -Math.random() * 24;
+            randomBetween(
+                -settings.maximumDelay,
+                0
+            );
 
-        // Unterschiedliche Grössen
+        /*
+         * Unterschiedliche Grössen.
+         */
+
         const size =
-            6 + Math.random() * 12;
+            randomBetween(
+                settings.minimumSize,
+                settings.maximumSize
+            );
 
-        petal.style.left = left + "%";
+        /*
+         * CSS-Eigenschaften setzen.
+         */
 
-        petal.style.width = size + "px";
+        petal.style.left =
+            left + "%";
+
+        petal.style.width =
+            size + "px";
 
         petal.style.height =
             size * 1.4 + "px";
@@ -208,195 +460,423 @@ function initializeCherryBlossoms() {
         petal.style.animationDelay =
             delay + "s";
 
+        /*
+         * Kirschblüte zum Fragment hinzufügen.
+         */
+
         fragment.appendChild(petal);
+
     }
 
-    container.appendChild(fragment);
+    /*
+     * Alle Kirschblüten gemeinsam einfügen.
+     */
 
-    console.log(
-        "[Black Sora Studios] 30 cherry blossoms created."
+    petalContainer.appendChild(fragment);
+
+    console.info(
+        "[Black Sora Studios] " +
+        settings.count +
+        " cherry blossoms created."
     );
+
 }
 
-/* ==========================================
-   3. GAME MODAL
-   ========================================== */
+
+/* =========================================================
+   5. GAME MODAL CONTROLLER
+   ========================================================= */
 
 function initializeGameModal() {
 
-    const modal =
+    /* =====================================================
+       MODAL ELEMENTS
+       ===================================================== */
+
+    const gameModal =
         document.getElementById("gameModal");
 
-    const title =
+    const modalTitle =
         document.getElementById("modalTitle");
 
-    const description =
+    const modalDescription =
         document.getElementById("modalDescription");
 
-    const closeButton =
+    const closeModalButton =
         document.getElementById("closeModal");
 
-    const okayButton =
+    const modalOkay =
         document.getElementById("modalOkay");
 
-    const trailerButton =
+
+    /* =====================================================
+       LIFE OF DAWIT BUTTONS
+       ===================================================== */
+
+    const lodTrailerButton =
+        document.getElementById("lodTrailerButton");
+
+    const lodDownloadButton =
+        document.getElementById("lodDownloadButton");
+
+
+    /* =====================================================
+       LOD ORIGINS BUTTONS
+       ===================================================== */
+
+    const originsTrailerButton =
         document.getElementById("trailerButton");
 
-    const downloadButton =
+    const originsDownloadButton =
         document.getElementById("downloadButton");
 
-    // Nur initialisieren, wenn alle Elemente existieren
+
+    /* =====================================================
+       VALIDATION
+       ===================================================== */
+
     if (
-        !modal ||
-        !title ||
-        !description ||
-        !closeButton ||
-        !okayButton
+        !gameModal ||
+        !modalTitle ||
+        !modalDescription ||
+        !closeModalButton ||
+        !modalOkay
     ) {
-        console.warn("Game modal elements not found.");
+
+        console.warn(
+            "[Black Sora Studios] Game modal elements not found."
+        );
+
         return;
+
     }
 
-    if (modal.dataset.initialized === "true") {
+    /*
+     * Doppelte Initialisierung verhindern.
+     */
+
+    if (
+        gameModal.dataset.initialized === "true"
+    ) {
+
         return;
+
     }
 
-    modal.dataset.initialized = "true";
+    gameModal.dataset.initialized = "true";
+
+
+    /* =====================================================
+       MODAL STATE
+       ===================================================== */
 
     let previousFocus = null;
 
-    /* Dialog öffnen */
 
-    function openModal(modalTitle, modalDescription) {
+    /* =====================================================
+       OPEN GAME MODAL
+       ===================================================== */
 
-        previousFocus = document.activeElement;
+    function openGameModal(title, description) {
 
-        title.textContent = modalTitle;
-        description.textContent = modalDescription;
+        /*
+         * Aktuell fokussiertes Element merken.
+         */
 
-        modal.hidden = false;
+        previousFocus =
+            document.activeElement;
 
-        document.body.classList.add("modal-open");
+        /*
+         * Dialoginhalt aktualisieren.
+         */
 
-        closeButton.focus();
+        modalTitle.textContent =
+            title;
+
+        modalDescription.textContent =
+            description;
+
+        /*
+         * Dialog anzeigen.
+         */
+
+        gameModal.hidden = false;
+
+        /*
+         * Hintergrund-Scrolling verhindern.
+         */
+
+        document.body.classList.add(
+            "modal-open"
+        );
+
+        /*
+         * Fokus in das Dialogfenster setzen.
+         */
+
+        closeModalButton.focus();
+
     }
 
-    /* Dialog schliessen */
 
-    function closeModal() {
+    /* =====================================================
+       CLOSE GAME MODAL
+       ===================================================== */
 
-        modal.hidden = true;
+    function closeGameModal() {
 
-        document.body.classList.remove("modal-open");
+        /*
+         * Dialog ausblenden.
+         */
+
+        gameModal.hidden = true;
+
+        /*
+         * Hintergrund-Scrolling wieder erlauben.
+         */
+
+        document.body.classList.remove(
+            "modal-open"
+        );
+
+        /*
+         * Fokus zum ursprünglichen Element
+         * zurücksetzen.
+         */
 
         if (
             previousFocus &&
             typeof previousFocus.focus === "function"
         ) {
+
             previousFocus.focus();
+
         }
+
     }
 
-    /* Trailer */
 
-    if (trailerButton) {
+    /* =====================================================
+       6. LIFE OF DAWIT - TRAILER
+       ===================================================== */
 
-        trailerButton.addEventListener(
+    if (lodTrailerButton) {
+
+        lodTrailerButton.addEventListener(
             "click",
             function () {
 
-                openModal(
-                    "TRAILER COMING SOON",
+                openGameModal(
+
+                    "LIFE OF DAWIT - TRAILER",
+
+                    "The official Life of Dawit trailer is coming soon."
+
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       7. LIFE OF DAWIT - DOWNLOAD
+       ===================================================== */
+
+    if (lodDownloadButton) {
+
+        lodDownloadButton.addEventListener(
+            "click",
+            function () {
+
+                openGameModal(
+
+                    "LIFE OF DAWIT - DOWNLOAD",
+
+                    "Life of Dawit 1.0 is completed. The public Windows download is being prepared."
+
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       8. LOD ORIGINS - TRAILER
+       ===================================================== */
+
+    if (originsTrailerButton) {
+
+        originsTrailerButton.addEventListener(
+            "click",
+            function () {
+
+                openGameModal(
+
+                    "LOD ORIGINS - TRAILER",
+
                     "The official Life of Dawit: Origins trailer is currently being prepared. Stay tuned!"
+
                 );
+
             }
         );
+
     }
 
-    /* Download */
 
-    if (downloadButton) {
+    /* =====================================================
+       9. LOD ORIGINS - DOWNLOAD
+       ===================================================== */
 
-        downloadButton.addEventListener(
+    if (originsDownloadButton) {
+
+        originsDownloadButton.addEventListener(
             "click",
             function () {
 
-                openModal(
-                    "DOWNLOAD COMING SOON",
-                    "Life of Dawit: Origins is currently in development. The Windows download will be available here after release."
+                openGameModal(
+
+                    "LOD ORIGINS - DOWNLOAD",
+
+                    "Life of Dawit: Origins is currently in development. The Windows download will be available after release."
+
                 );
+
             }
         );
+
     }
 
-    /* Schliessen-Buttons */
 
-    closeButton.addEventListener(
+    /* =====================================================
+       10. CLOSE BUTTONS
+       ===================================================== */
+
+    closeModalButton.addEventListener(
         "click",
-        closeModal
+        closeGameModal
     );
 
-    okayButton.addEventListener(
+    modalOkay.addEventListener(
         "click",
-        closeModal
+        closeGameModal
     );
 
-    /* Ausserhalb klicken */
 
-    modal.addEventListener(
+    /* =====================================================
+       11. CLICK OUTSIDE MODAL
+       ===================================================== */
+
+    gameModal.addEventListener(
         "click",
         function (event) {
 
-            if (event.target === modal) {
-                closeModal();
+            if (
+                event.target === gameModal
+            ) {
+
+                closeGameModal();
+
             }
+
         }
     );
 
-    /* Tastatursteuerung */
+
+    /* =====================================================
+       12. KEYBOARD CONTROLS
+       ===================================================== */
 
     document.addEventListener(
         "keydown",
         function (event) {
 
-            if (modal.hidden) {
+            /*
+             * Nur reagieren, wenn der Dialog
+             * geöffnet ist.
+             */
+
+            if (gameModal.hidden) {
                 return;
             }
+
+            /*
+             * Escape schliesst den Dialog.
+             */
 
             if (event.key === "Escape") {
 
-                closeModal();
+                closeGameModal();
+
                 return;
+
             }
+
+            /*
+             * Fokus innerhalb des Dialogs halten.
+             */
 
             if (event.key === "Tab") {
 
-                const first = closeButton;
-                const last = okayButton;
+                const first =
+                    closeModalButton;
+
+                const last =
+                    modalOkay;
+
+                /*
+                 * Shift + Tab:
+                 * Vom ersten zum letzten Element.
+                 */
 
                 if (
                     event.shiftKey &&
                     document.activeElement === first
                 ) {
+
                     event.preventDefault();
+
                     last.focus();
-                } else if (
+
+                }
+
+                /*
+                 * Tab:
+                 * Vom letzten zum ersten Element.
+                 */
+
+                else if (
                     !event.shiftKey &&
                     document.activeElement === last
                 ) {
+
                     event.preventDefault();
+
                     first.focus();
+
                 }
+
             }
+
         }
     );
+
 }
 
-/* ==========================================
-   4. BILDFEHLER ERKENNEN
-   ========================================== */
+
+/* =========================================================
+   13. IMAGE ERROR HANDLING
+   ========================================================= */
 
 function initializeImageErrorHandling() {
+
+    /*
+     * Relevante Bilder überwachen.
+     */
 
     const images =
         document.querySelectorAll(
@@ -405,33 +885,66 @@ function initializeImageErrorHandling() {
 
     images.forEach((image) => {
 
+        /*
+         * Doppelte Event-Listener verhindern.
+         */
+
+        if (
+            image.dataset.errorHandler === "true"
+        ) {
+
+            return;
+
+        }
+
+        image.dataset.errorHandler = "true";
+
+        /*
+         * Fehler beim Laden erkennen.
+         */
+
         image.addEventListener(
             "error",
             function () {
 
                 console.warn(
-                    "Image could not be loaded:",
+                    "[Black Sora Studios] Image could not be loaded:",
                     this.src
                 );
+
             }
         );
 
-        // Bereits fehlgeschlagene Bilder erkennen
+        /*
+         * Bereits fehlgeschlagene Bilder erkennen.
+         */
+
         if (
             image.complete &&
             image.naturalWidth === 0
         ) {
+
             console.warn(
-                "Image unavailable:",
+                "[Black Sora Studios] Image unavailable:",
                 image.src
             );
+
         }
+
     });
+
 }
 
-/* ==========================================
-   INITIALISIERUNG
-   ========================================== */
+
+/* =========================================================
+   14. DOM READY
+   ========================================================= */
+
+/*
+ * Initialisierung funktioniert sowohl
+ * mit defer als auch beim Laden
+ * am Ende des Body.
+ */
 
 if (document.readyState === "loading") {
 
@@ -444,4 +957,5 @@ if (document.readyState === "loading") {
 } else {
 
     initializeBlackSoraStudios();
+
 }
