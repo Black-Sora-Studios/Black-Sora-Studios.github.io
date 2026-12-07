@@ -1,428 +1,285 @@
-/* ==========================================
+/* =========================================================
    BLACK SORA STUDIOS
-   JAPANESE NIGHT V6
-   ========================================== */
+   JAPANESE NIGHT V8
+
+   Datei: css/style.css
+
+   Silver Moon / Blood Moon
+   Life of Dawit
+   Life of Dawit: Origins
+   ========================================================= */
 
 
-/* ==========================================
-   THEME VARIABLES
-   ========================================== */
+/* =========================================================
+   1. THEME VARIABLES
+   ========================================================= */
 
 :root {
-
     --black: #080808;
-
     --surface: #141414;
-
     --silver: #d8d8d8;
-
     --muted: #aaaaaa;
 
     /* Silver Moon */
-
     --accent: #c5cad5;
-
     --accent-light: #eef0f5;
-
     --accent-glow: rgba(210, 220, 240, 0.3);
-
 }
 
-
-/* ==========================================
-   BLOOD MOON THEME
-   ========================================== */
-
+/* Blood Moon */
 body.blood-moon {
-
     --accent: #a31621;
-
     --accent-light: #e14a59;
-
     --accent-glow: rgba(190, 20, 45, 0.5);
-
 }
 
 
-/* ==========================================
-   GLOBAL RESET
-   ========================================== */
+/* =========================================================
+   2. GLOBAL RESET
+   ========================================================= */
 
 * {
-
     margin: 0;
-
     padding: 0;
-
     box-sizing: border-box;
-
 }
 
 html {
-
     scroll-behavior: smooth;
-
 }
 
 body {
-
     background: var(--black);
-
     color: var(--silver);
-
     font-family: Arial, Helvetica, sans-serif;
-
     overflow-x: hidden;
+}
 
+body.modal-open {
+    overflow: hidden;
 }
 
 button,
 a {
-
     -webkit-tap-highlight-color: transparent;
+}
 
+button {
+    font: inherit;
+}
+
+button,
+input,
+a {
+    touch-action: manipulation;
 }
 
 
-/* ==========================================
-   CINEMATIC INTRO
-   ========================================== */
+/* =========================================================
+   3. CINEMATIC INTRO
+   ========================================================= */
 
 #intro {
-
     position: fixed;
-
     inset: 0;
-
     z-index: 9999;
 
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     justify-content: center;
 
     padding: 30px;
-
     text-align: center;
-
     background: #000;
 
     transition:
         opacity 1.2s ease,
         visibility 1.2s ease;
-
 }
 
 #intro.hidden {
-
     opacity: 0;
-
     visibility: hidden;
-
     pointer-events: none;
-
 }
 
-
-/* ==========================================
-   INTRO LOGO
-   ========================================== */
+/* Intro Logo */
 
 .intro-logo {
-
     width: min(600px, 90vw);
-
     max-height: 45vh;
-
     object-fit: contain;
-
     opacity: 0;
 
-    animation:
-        logoReveal 3s ease forwards;
-
+    animation: logoReveal 3s ease forwards;
 }
 
 @keyframes logoReveal {
-
     0% {
-
         opacity: 0;
-
         transform: scale(0.85);
-
         filter: blur(15px);
-
     }
 
     60% {
-
         opacity: 1;
-
         filter: blur(0);
-
     }
 
     100% {
-
         opacity: 1;
-
         transform: scale(1);
 
         filter:
             drop-shadow(
                 0 0 25px var(--accent-glow)
             );
-
     }
-
 }
 
-
-/* ==========================================
-   INTRO TEXT
-   ========================================== */
+/* Intro Text */
 
 .intro-title {
-
     margin-top: 25px;
-
-    font-size:
-        clamp(22px, 4vw, 42px);
-
+    font-size: clamp(22px, 4vw, 42px);
     letter-spacing: 7px;
-
     opacity: 0;
 
-    animation:
-        textReveal 2s ease 1.5s forwards;
-
+    animation: textReveal 2s ease 1.5s forwards;
 }
 
 .intro-subtitle {
-
     margin-top: 15px;
-
     color: var(--accent-light);
-
     letter-spacing: 5px;
-
     font-size: 14px;
-
     opacity: 0;
 
-    animation:
-        textReveal 2s ease 2.3s forwards;
-
+    animation: textReveal 2s ease 2.3s forwards;
 }
 
 @keyframes textReveal {
-
     from {
-
         opacity: 0;
-
         transform: translateY(20px);
-
     }
 
     to {
-
         opacity: 1;
-
         transform: translateY(0);
-
     }
-
 }
 
-
-/* ==========================================
-   SKIP INTRO BUTTON
-   ========================================== */
+/* Skip Intro */
 
 .skip-intro {
-
     position: absolute;
-
     right: 30px;
-
     bottom: 30px;
 
     padding: 12px 22px;
-
     background: transparent;
-
     border: 1px solid #555;
-
     color: white;
 
     letter-spacing: 2px;
-
     cursor: pointer;
-
 }
 
 .skip-intro:hover {
-
     border-color: var(--accent);
-
     color: var(--accent-light);
-
 }
 
 
-/* ==========================================
-   NAVIGATION
-   ========================================== */
+/* =========================================================
+   4. NAVIGATION
+   ========================================================= */
 
 nav {
-
     position: sticky;
-
     top: 0;
-
     z-index: 100;
 
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
 
     gap: 25px;
-
     padding: 20px 6%;
 
-    background:
-        rgba(8, 8, 8, 0.96);
-
-    border-bottom:
-        1px solid #292929;
+    background: rgba(8, 8, 8, 0.96);
+    border-bottom: 1px solid #292929;
 
     backdrop-filter: blur(12px);
-
 }
-
-
-/* ==========================================
-   BRAND
-   ========================================== */
 
 .brand {
-
     font-size: 17px;
-
     font-weight: bold;
-
     letter-spacing: 3px;
-
     white-space: nowrap;
-
 }
 
-
-/* ==========================================
-   NAVIGATION LINKS
-   ========================================== */
-
 .nav-links {
-
     display: flex;
-
     align-items: center;
-
     gap: 25px;
-
 }
 
 .nav-links a {
-
     color: var(--silver);
-
     text-decoration: none;
-
     font-size: 12px;
-
     letter-spacing: 2px;
 
-    transition:
-        color 0.3s;
-
+    transition: color 0.3s;
 }
 
 .nav-links a:hover {
-
     color: var(--accent-light);
-
 }
 
 
-/* ==========================================
-   MOON THEME SWITCHER
-   ========================================== */
+/* =========================================================
+   5. MOON THEME SWITCHER
+   ========================================================= */
 
 .moon-switcher {
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 10px;
-
     white-space: nowrap;
-
 }
 
 .moon-label {
-
     font-size: 18px;
-
 }
 
 .theme-switch {
-
     position: relative;
-
     display: inline-block;
-
     width: 60px;
-
     height: 30px;
-
     cursor: pointer;
-
 }
 
 .theme-switch input {
-
     position: absolute;
-
     width: 100%;
-
     height: 100%;
-
     opacity: 0;
-
     cursor: pointer;
-
 }
 
 .slider {
-
     position: absolute;
-
     inset: 0;
 
     background: #333;
-
     border: 1px solid #777;
-
     border-radius: 30px;
 
     pointer-events: none;
@@ -430,85 +287,60 @@ nav {
     transition:
         background 0.5s,
         border-color 0.5s;
-
 }
 
 .slider::before {
-
     content: "";
-
     position: absolute;
 
     width: 22px;
-
     height: 22px;
-
     left: 3px;
-
     bottom: 3px;
 
     background: #e8e8e8;
-
     border-radius: 50%;
 
     transition:
         transform 0.5s,
         background 0.5s;
-
 }
 
 .theme-switch input:checked + .slider {
-
     background: #75121e;
-
     border-color: #a31621;
-
 }
 
 .theme-switch input:checked + .slider::before {
-
     transform: translateX(30px);
-
     background: #e14a59;
-
 }
 
 .theme-switch input:focus-visible + .slider {
-
     outline: 2px solid white;
-
     outline-offset: 4px;
-
 }
 
 
-/* ==========================================
-   JAPANESE NIGHT HERO
-   ========================================== */
+/* =========================================================
+   6. JAPANESE NIGHT HERO
+   ========================================================= */
 
 .hero {
-
     position: relative;
-
     isolation: isolate;
 
     min-height: 92vh;
-
     min-height: 92svh;
 
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     justify-content: center;
 
     overflow: hidden;
 
-    padding:
-        70px 20px 100px;
-
+    padding: 70px 20px 100px;
     text-align: center;
 
     background:
@@ -518,16 +350,9 @@ nav {
             #0d0e14 42%,
             #080808 85%
         );
-
 }
 
-
-/* ==========================================
-   BLOOD MOON HERO BACKGROUND
-   ========================================== */
-
 body.blood-moon .hero {
-
     background:
         radial-gradient(
             ellipse at 50% 42%,
@@ -535,360 +360,214 @@ body.blood-moon .hero {
             #18070c 42%,
             #080808 85%
         );
-
 }
 
-
-/* ==========================================
-   HERO CONTENT
-   ========================================== */
-
 .hero-content {
-
     position: relative;
-
     z-index: 5;
 
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
 
     width: 100%;
-
     max-width: 900px;
-
 }
 
 
-/* ==========================================
-   HERO STAGE
+/* =========================================================
+   7. RESPONSIVE HERO STAGE
+   ========================================================= */
 
-   Mond und Logo teilen sich denselben
-   Bereich.
-
-   Der Slogan liegt ausserhalb davon.
-
-   So kann der Mond nicht mehr aufgrund
-   einer breiteren Fensteransicht in
-   den Slogan hineinwachsen.
-   ========================================== */
+/*
+ * Mond und Logo befinden sich im selben Bereich.
+ * Dadurch bleibt der Slogan unterhalb des Mondes.
+ */
 
 .hero-stage {
-
     position: relative;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
     width: 100%;
 
-    /*
-     * Gemeinsame Hoehenbegrenzung
-     * fuer Mond und Logo.
-     */
-
     height: min(46svh, 430px);
-
     min-height: 240px;
 
     margin-bottom: 28px;
-
 }
 
 
-/* ==========================================
-   RESPONSIVE MOON CONTAINER
-
-   WICHTIG:
-   Die Mondgroesse wird nicht mehr
-   ausschliesslich anhand der
-   Bildschirmbreite berechnet.
-   ========================================== */
+/* =========================================================
+   8. SILVER MOON / BLOOD MOON
+   ========================================================= */
 
 .moon-container {
-
     position: absolute;
 
     top: 50%;
-
     left: 50%;
 
     /*
-     * Der Mond wird hoechstens 420px gross.
-     *
-     * 36vw:
-     * Anpassung an die Fensterbreite.
-     *
-     * 420px:
-     * Maximale Groesse.
-     *
-     * 42svh:
-     * Anpassung an die Fensterhoehe.
+     * Begrenzte Mondgroesse:
+     * - 36vw: responsive Breite
+     * - 420px: maximale Groesse
+     * - 42svh: Begrenzung anhand Fensterhoehe
      */
 
     width: min(36vw, 420px, 42svh);
-
     aspect-ratio: 1;
 
-    transform:
-        translate(-50%, -50%);
+    transform: translate(-50%, -50%);
 
     z-index: 0;
-
     border-radius: 50%;
-
     pointer-events: none;
-
 }
 
-
-/* ==========================================
-   MOON IMAGES
-   ========================================== */
-
 .moon-image {
-
     position: absolute;
-
     inset: 0;
 
     width: 100%;
-
     height: 100%;
-
     object-fit: contain;
 
-    transition:
-        opacity 1.2s ease;
-
+    transition: opacity 1.2s ease;
 }
 
-
-/* ==========================================
-   SILVER MOON
-   ========================================== */
+/* Silver Moon */
 
 .silver-moon-image {
-
     opacity: 1;
 
     filter:
         drop-shadow(
-            0 0 45px rgba(
-                210, 220, 240, 0.3
-            )
+            0 0 45px rgba(210, 220, 240, 0.3)
         );
-
 }
 
-
-/* ==========================================
-   BLOOD MOON
-   ========================================== */
+/* Blood Moon */
 
 .blood-moon-image {
-
     opacity: 0;
 
     filter:
         drop-shadow(
-            0 0 60px rgba(
-                190, 20, 45, 0.45
-            )
+            0 0 60px rgba(190, 20, 45, 0.45)
         );
-
 }
 
-
-/* ==========================================
-   MOON THEME TRANSITION
-   ========================================== */
+/* Theme Transition */
 
 body.blood-moon .silver-moon-image {
-
     opacity: 0;
-
 }
 
 body.blood-moon .blood-moon-image {
-
     opacity: 1;
-
 }
 
 
-/* ==========================================
-   HERO LOGO CONTAINER
-   ========================================== */
+/* =========================================================
+   9. HERO LOGOS
+   ========================================================= */
 
 .hero-logo-container {
-
     position: relative;
-
     z-index: 2;
 
-    /*
-     * Logo bleibt mittig vor dem Mond.
-     */
-
     width: min(620px, 90vw);
-
     height: 100%;
-
 }
 
-
-/* ==========================================
-   HERO LOGOS
-   ========================================== */
-
 .hero-logo {
-
     position: absolute;
-
     inset: 0;
 
     width: 100%;
-
     height: 100%;
-
     object-fit: contain;
 
-    transition:
-        opacity 1s ease;
+    transition: opacity 1s ease;
 
     animation:
         heroFloat 6s ease-in-out infinite;
-
 }
 
-
-/* ==========================================
-   BLACK LOGO
-   ========================================== */
+/* Silver Moon: schwarzes Logo */
 
 .logo-black {
-
     opacity: 1;
-
 }
-
-
-/* ==========================================
-   SILVER LOGO
-   ========================================== */
 
 .logo-silver {
-
     opacity: 0;
-
 }
 
-
-/* ==========================================
-   BLOOD MOON LOGO SWITCH
-   ========================================== */
+/* Blood Moon: silbernes Logo */
 
 body.blood-moon .logo-black {
-
     opacity: 0;
-
 }
 
 body.blood-moon .logo-silver {
-
     opacity: 1;
-
 }
 
-
-/* ==========================================
-   FLOATING LOGO ANIMATION
-   ========================================== */
+/* Schwebendes Logo */
 
 @keyframes heroFloat {
-
-    0%,
-    100% {
-
-        transform:
-            translateY(0);
-
+    0%, 100% {
+        transform: translateY(0);
     }
 
     50% {
-
-        transform:
-            translateY(-12px);
-
+        transform: translateY(-12px);
     }
-
 }
 
 
-/* ==========================================
-   HERO SLOGAN
-
-   Liegt ausserhalb der Hero Stage.
-   Dadurch bleibt der Abstand zum
-   Mond auch beim Maximieren erhalten.
-   ========================================== */
+/* =========================================================
+   10. HERO SLOGAN
+   ========================================================= */
 
 .hero-subtitle {
-
     position: relative;
-
     z-index: 5;
-
-    margin-top: 0;
 
     color: var(--accent-light);
 
-    font-size:
-        clamp(14px, 2vw, 19px);
-
+    font-size: clamp(14px, 2vw, 19px);
     letter-spacing: 6px;
-
     line-height: 1.5;
 
     text-shadow:
         0 0 20px var(--accent-glow);
 
-    transition:
-        color 0.5s;
-
+    transition: color 0.5s;
 }
 
 
-/* ==========================================
-   HERO BUTTON
-   ========================================== */
+/* =========================================================
+   11. BUTTONS
+   ========================================================= */
 
 .button {
-
     display: inline-block;
 
     margin-top: 42px;
-
     padding: 17px 40px;
 
-    border:
-        1px solid var(--accent);
-
-    background:
-        rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--accent);
+    background: rgba(0, 0, 0, 0.6);
 
     color: white;
-
     text-decoration: none;
 
     font-size: 13px;
-
     letter-spacing: 2px;
 
     transition:
@@ -896,215 +575,145 @@ body.blood-moon .logo-silver {
         box-shadow 0.3s,
         transform 0.3s,
         border-color 0.3s;
-
 }
 
 .button:hover {
-
     background: var(--accent);
-
     color: #080808;
 
     box-shadow:
         0 0 30px var(--accent-glow);
 
-    transform:
-        translateY(-3px);
-
+    transform: translateY(-3px);
 }
 
-
-/* ==========================================
-   SCROLL INDICATOR
-   ========================================== */
-
 .scroll-hint {
-
     position: absolute;
-
     bottom: 25px;
-
     left: 50%;
 
-    transform:
-        translateX(-50%);
+    transform: translateX(-50%);
 
     color: #aaa;
-
     font-size: 11px;
-
     letter-spacing: 3px;
 
     z-index: 5;
-
     white-space: nowrap;
-
 }
 
 
-/* ==========================================
-   TORII GATE
+/* =========================================================
+   12. TORII GATE
+   ========================================================= */
 
-   Nur im Blood Moon sichtbar.
-   ========================================== */
+/*
+ * Das Torii ist beim Silver Moon unsichtbar.
+ * Es erscheint nur beim Blood Moon.
+ */
 
 .torii {
-
     position: absolute;
 
     bottom: -7%;
-
     left: 50%;
 
     width: min(650px, 85vw);
-
     height: 290px;
 
-    transform:
-        translateX(-50%);
+    transform: translateX(-50%);
 
     opacity: 0;
-
     visibility: hidden;
 
     z-index: 1;
-
     pointer-events: none;
 
     transition:
         opacity 0.8s ease,
         visibility 0.8s ease;
-
 }
 
-
-/* ==========================================
-   BLOOD MOON TORII
-   ========================================== */
-
 body.blood-moon .torii {
-
     opacity: 0.55;
-
     visibility: visible;
 
     filter:
         drop-shadow(
-            0 0 15px rgba(
-                150, 20, 40, 0.3
-            )
+            0 0 15px rgba(150, 20, 40, 0.3)
         );
-
 }
 
-
-/* ==========================================
-   TORII TOP
-   ========================================== */
+/* Oberer Balken */
 
 .torii-top {
-
     position: absolute;
-
     top: 20px;
-
     left: 0;
 
     width: 100%;
-
     height: 14px;
 
     background: #300b13;
-
-    border-radius:
-        50% 50% 10% 10%;
-
+    border-radius: 50% 50% 10% 10%;
 }
 
 .torii-top::after {
-
     content: "";
 
     position: absolute;
-
     left: 8%;
-
     top: 25px;
 
     width: 84%;
-
     height: 10px;
 
     background: #300b13;
-
 }
 
-
-/* ==========================================
-   TORII PILLARS
-   ========================================== */
+/* Saeulen */
 
 .torii-left,
 .torii-right {
-
     position: absolute;
-
     top: 30px;
-
     bottom: 0;
 
     width: 20px;
-
     background: #300b13;
-
 }
 
 .torii-left {
-
     left: 20%;
-
 }
 
 .torii-right {
-
     right: 20%;
-
 }
 
-
-/* ==========================================
-   TORII CROSSBAR
-   ========================================== */
+/* Querbalken */
 
 .torii-cross {
-
     position: absolute;
-
     top: 95px;
-
     left: 20%;
 
     width: 60%;
-
     height: 12px;
 
     background: #300b13;
-
 }
 
 
-/* ==========================================
-   MOVING CLOUDS
-   ========================================== */
+/* =========================================================
+   13. MOVING CLOUDS
+   ========================================================= */
 
 .cloud {
-
     position: absolute;
 
     width: 520px;
-
     height: 140px;
-
     border-radius: 50%;
 
     background:
@@ -1116,607 +725,1021 @@ body.blood-moon .torii {
         );
 
     filter: blur(25px);
-
     pointer-events: none;
-
     z-index: 0;
 
-    animation:
-        cloudMove 38s linear infinite;
-
+    animation: cloudMove 38s linear infinite;
 }
 
-
-/* ==========================================
-   CLOUD POSITIONS
-   ========================================== */
-
 .cloud-one {
-
     top: 23%;
-
     left: -55%;
-
 }
 
 .cloud-two {
-
     top: 50%;
-
     left: -60%;
 
     opacity: 0.7;
-
     animation-duration: 52s;
-
     animation-delay: -24s;
-
 }
 
 .cloud-three {
-
     top: 72%;
-
     left: -65%;
 
     opacity: 0.55;
-
     animation-duration: 65s;
-
     animation-delay: -36s;
-
 }
 
-
-/* ==========================================
-   CLOUD ANIMATION
-   ========================================== */
-
 @keyframes cloudMove {
-
     from {
-
-        transform:
-            translateX(0);
-
+        transform: translateX(0);
     }
 
     to {
-
-        transform:
-            translateX(190vw);
-
+        transform: translateX(190vw);
     }
-
 }
 
 
-/* ==========================================
-   CHERRY BLOSSOM CONTAINER
-   ========================================== */
+/* =========================================================
+   14. CHERRY BLOSSOMS
+   ========================================================= */
 
 #petal-container {
-
     position: absolute;
-
     inset: 0;
 
-    overflow: hidden;
+    width: 100%;
+    height: 100%;
 
+    overflow: hidden;
     pointer-events: none;
 
     z-index: 3;
-
 }
 
-
-/* ==========================================
-   CHERRY BLOSSOM PETALS
-   ========================================== */
-
 .petal {
-
     position: absolute;
-
     top: -30px;
 
-    width: 12px;
+    display: block;
 
+    width: 12px;
     height: 18px;
 
-    border-radius:
-        70% 0 70% 0;
+    border-radius: 70% 0 70% 0;
 
     background:
         linear-gradient(
             135deg,
-            #f2b5c4,
-            #b74762
+            #ffc5d3,
+            #d65b80
         );
 
-    opacity: 0.7;
+    box-shadow:
+        0 0 8px rgba(255, 150, 190, 0.3);
 
     pointer-events: none;
 
-    animation:
-        petalFall linear infinite;
-
+    animation: petalFall linear infinite;
 }
 
-
-/* ==========================================
-   PETAL FALL ANIMATION
-   ========================================== */
-
 @keyframes petalFall {
-
     0% {
-
         transform:
-            translate3d(
-                0,
-                -30px,
-                0
-            )
+            translate3d(0, -30px, 0)
             rotate(0deg);
 
         opacity: 0;
-
     }
 
     10% {
-
-        opacity: 0.8;
-
+        opacity: 0.85;
     }
 
     50% {
-
         transform:
-            translate3d(
-                55px,
-                50vh,
-                0
-            )
+            translate3d(55px, 50vh, 0)
             rotate(260deg);
 
-        opacity: 0.65;
-
+        opacity: 0.75;
     }
 
     100% {
-
         transform:
-            translate3d(
-                130px,
-                105vh,
-                0
-            )
+            translate3d(130px, 105vh, 0)
             rotate(540deg);
 
         opacity: 0;
-
     }
-
 }
 
 
-/* ==========================================
-   GENERAL SECTIONS
-   ========================================== */
+/* =========================================================
+   15. GENERAL SECTIONS
+   ========================================================= */
 
 .section {
-
     padding: 110px 8%;
-
     text-align: center;
-
     scroll-margin-top: 90px;
-
 }
 
 .section h2 {
-
-    font-size:
-        clamp(28px, 4vw, 42px);
-
+    font-size: clamp(28px, 4vw, 42px);
     letter-spacing: 4px;
-
     margin-bottom: 45px;
-
 }
 
 .section-description {
-
     max-width: 700px;
-
     margin: 0 auto 50px;
 
     color: var(--muted);
-
     line-height: 1.8;
-
 }
 
 
-/* ==========================================
-   GAMES SECTION
-   ========================================== */
+/* =========================================================
+   16. GAMES SECTION V8
+   ========================================================= */
 
 .games {
-
-    background: #101010;
-
+    background:
+        linear-gradient(
+            180deg,
+            #101010 0%,
+            #151515 45%,
+            #090909 100%
+        );
 }
 
-.game-grid {
+.section-heading {
+    margin-bottom: 60px;
+}
 
+.section-eyebrow {
+    display: inline-block;
+
+    color: var(--accent-light);
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    margin-bottom: 20px;
+}
+
+.section-heading .section-description {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   17. FEATURED GAME CARDS
+   ========================================================= */
+
+.featured-game {
     display: grid;
 
     grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(min(100%, 300px), 1fr)
-        );
+        minmax(0, 1fr)
+        minmax(0, 1fr);
 
-    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
 
-    max-width: 1100px;
+    overflow: hidden;
 
-    margin: auto;
+    background: #111114;
 
+    border: 1px solid #34343b;
+    border-radius: 18px;
+
+    text-align: left;
+
+    transition:
+        border-color 0.4s,
+        box-shadow 0.4s,
+        transform 0.4s;
+}
+
+/* Abstand zwischen LOD und LOD Origins */
+
+.featured-game + .featured-game {
+    margin-top: 55px;
+}
+
+.featured-game:hover {
+    border-color: var(--accent);
+
+    box-shadow:
+        0 20px 65px var(--accent-glow);
+
+    transform: translateY(-5px);
 }
 
 
-/* ==========================================
-   GAME CARDS
-   ========================================== */
+/* =========================================================
+   18. GAME ARTWORK
+   ========================================================= */
 
-.game-card {
+.featured-artwork {
+    position: relative;
 
-    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    border: 1px solid #333;
+    min-height: 550px;
+    overflow: hidden;
 
-    border-radius: 12px;
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            #55202b 0%,
+            #211019 42%,
+            #08090e 85%
+        );
+}
 
-    padding: 60px 35px;
+/* Original Life of Dawit */
+
+.lod-artwork {
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            #68532d 0%,
+            #30251a 45%,
+            #0b0a0d 90%
+        );
+}
+
+body.blood-moon .lod-artwork {
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            #75402c 0%,
+            #30151b 45%,
+            #0b0a0d 90%
+        );
+}
+
+/* Life of Dawit: Origins */
+
+.origins-artwork {
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            #343d55 0%,
+            #181b2c 45%,
+            #090a10 90%
+        );
+}
+
+body.blood-moon .origins-artwork {
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            #6c1b30 0%,
+            #2b101c 45%,
+            #090a10 90%
+        );
+}
+
+
+/* =========================================================
+   19. ARTWORK ANIMATIONS
+   ========================================================= */
+
+.artwork-glow {
+    position: absolute;
+
+    width: 340px;
+    height: 340px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            var(--accent-glow),
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+    animation:
+        artworkPulse 6s ease-in-out infinite;
+}
+
+@keyframes artworkPulse {
+    0%, 100% {
+        transform: scale(0.9);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   20. GAME ARTWORK CONTENT
+   ========================================================= */
+
+.game-artwork-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 450px;
+
+    padding: 45px 25px;
+
+    text-align: center;
+}
+
+.game-artwork-label {
+    color: #c7c7ce;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.game-artwork-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    color: white;
+
+    text-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.8);
+}
+
+.game-artwork-title span {
+    font-size: clamp(24px, 3vw, 38px);
+    letter-spacing: 6px;
+}
+
+.game-artwork-title strong {
+    font-size: clamp(60px, 8vw, 105px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    line-height: 1.2;
+
+    text-shadow:
+        0 0 30px rgba(0, 0, 0, 0.8),
+        0 0 50px var(--accent-glow);
+}
+
+.artwork-decoration {
+    color: var(--accent-light);
+    font-size: 50px;
+
+    text-shadow:
+        0 0 30px var(--accent-glow);
+}
+
+.artwork-bottom {
+    color: #c7c7ce;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================================
+   21. FEATURED GAME INFORMATION
+   ========================================================= */
+
+.featured-information {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 55px 50px;
+}
+
+.game-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+.game-badge {
+    display: inline-block;
+
+    padding: 8px 12px;
+
+    border: 1px solid #444;
+
+    color: #b8b8c0;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.featured-badge {
+    border-color: var(--accent);
+    color: var(--accent-light);
+}
+
+.featured-information h3 {
+    font-size: clamp(28px, 3vw, 45px);
+    line-height: 1.2;
+    letter-spacing: 2px;
+}
+
+.featured-information h3 span {
+    display: block;
+    color: var(--accent-light);
+}
+
+.game-tagline {
+    margin-top: 20px;
+
+    color: var(--accent-light);
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.game-description {
+    margin-top: 22px;
+
+    color: #b8b8c0;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   22. GAME DETAILS
+   ========================================================= */
+
+.game-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-top: 35px;
+    padding: 25px 0;
+
+    border-top: 1px solid #303036;
+    border-bottom: 1px solid #303036;
+}
+
+.game-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detail-label {
+    color: #777783;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.detail-value {
+    color: #e0e0e5;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   23. GAME ACTION BUTTONS
+   ========================================================= */
+
+.game-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 35px;
+}
+
+.game-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 14px 22px;
+
+    border: 1px solid var(--accent);
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s,
+        color 0.3s,
+        transform 0.3s,
+        box-shadow 0.3s;
+}
+
+.game-action:hover {
+    transform: translateY(-3px);
+}
+
+.primary-action {
+    background: var(--accent);
+    color: #080808;
+}
+
+.primary-action:hover {
+    box-shadow:
+        0 0 25px var(--accent-glow);
+}
+
+.secondary-action {
+    background: transparent;
+    color: var(--accent-light);
+}
+
+.secondary-action:hover {
+    background: var(--accent);
+    color: #080808;
+}
+
+.release-note {
+    margin-top: 22px;
+    color: #777783;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   24. UPCOMING GAMES
+   ========================================================= */
+
+.upcoming-heading {
+    margin-top: 110px;
+    margin-bottom: 40px;
+}
+
+.upcoming-heading h3 {
+    font-size: 28px;
+    letter-spacing: 4px;
+}
+
+.upcoming-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 30px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.upcoming-card {
+    overflow: hidden;
+
+    background: #141417;
+
+    border: 1px solid #303036;
+    border-radius: 14px;
+
+    text-align: left;
 
     transition:
         transform 0.4s,
         border-color 0.4s,
         box-shadow 0.4s;
-
 }
 
-.game-card:hover {
-
-    transform:
-        translateY(-8px);
+.upcoming-card:hover {
+    transform: translateY(-7px);
 
     border-color: var(--accent);
 
     box-shadow:
         0 15px 40px var(--accent-glow);
-
 }
 
-.game-card h3 {
+.upcoming-artwork {
+    position: relative;
 
-    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    margin-bottom: 25px;
+    height: 240px;
 
+    background:
+        radial-gradient(
+            circle,
+            #343039,
+            #0b0b10 75%
+        );
+}
+
+.browser-artwork {
+    background:
+        radial-gradient(
+            circle,
+            #292e3a,
+            #0b0b10 75%
+        );
+}
+
+.upcoming-symbol {
+    color: var(--accent-light);
+    font-size: 85px;
+
+    text-shadow:
+        0 0 35px var(--accent-glow);
+}
+
+.upcoming-status {
+    position: absolute;
+    bottom: 20px;
+    left: 25px;
+
+    color: #d0d0d5;
+    font-size: 10px;
     letter-spacing: 2px;
-
 }
 
-.game-card p {
+.upcoming-content {
+    padding: 30px;
+}
 
-    color: var(--muted);
+.upcoming-content h4 {
+    font-size: 22px;
+    letter-spacing: 2px;
+}
 
+.upcoming-content p {
+    margin-top: 15px;
+
+    color: #aaaab3;
+    font-size: 14px;
     line-height: 1.8;
-
 }
 
-.game-status {
-
+.upcoming-category {
     display: inline-block;
 
-    margin-top: 35px;
+    margin-top: 25px;
 
-    padding: 12px 25px;
-
-    border: 1px solid #555;
-
-    font-size: 12px;
-
+    color: var(--accent-light);
+    font-size: 10px;
     letter-spacing: 2px;
-
 }
 
 
-/* ==========================================
-   ABOUT SECTION
-   ========================================== */
+/* =========================================================
+   25. GAME MODAL
+   ========================================================= */
 
-.about {
+.modal-overlay {
+    position: fixed;
+    inset: 0;
 
-    background: #080808;
+    z-index: 10000;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(12px);
 }
 
-.about p {
+/* Verhindert, dass der versteckte Dialog sichtbar ist */
 
-    max-width: 750px;
-
-    margin: auto;
-
-    color: var(--muted);
-
-    font-size: 18px;
-
-    line-height: 2;
-
+.modal-overlay[hidden] {
+    display: none;
 }
 
+.modal-content {
+    position: relative;
 
-/* ==========================================
-   FOOTER
-   ========================================== */
+    width: min(500px, 100%);
+    padding: 60px 40px;
 
-footer {
+    background: #141417;
 
-    padding: 50px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 14px;
 
     text-align: center;
 
-    background: #050505;
+    box-shadow:
+        0 0 60px var(--accent-glow);
+}
 
-    border-top: 1px solid #222;
+.modal-content h2 {
+    margin: 15px 0 25px;
 
-    color: #777;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
 
-    font-size: 12px;
+.modal-content p {
+    color: #b8b8c0;
+    line-height: 1.9;
+}
 
-    letter-spacing: 2px;
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
 
+    background: transparent;
+    border: none;
+
+    color: white;
+    font-size: 30px;
+
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: var(--accent-light);
+}
+
+#modalOkay {
+    margin-top: 30px;
 }
 
 
-/* ==========================================
-   TABLET RESPONSIVE DESIGN
-   ========================================== */
+/* =========================================================
+   26. ABOUT SECTION
+   ========================================================= */
+
+.about {
+    background: #080808;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 2;
+}
+
+
+/* =========================================================
+   27. FOOTER
+   ========================================================= */
+
+footer {
+    padding: 50px 20px;
+    text-align: center;
+
+    background: #050505;
+    border-top: 1px solid #222;
+
+    color: #777;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   28. TABLET RESPONSIVE DESIGN
+   ========================================================= */
 
 @media (max-width: 900px) {
 
     nav {
-
         flex-wrap: wrap;
-
         justify-content: center;
-
     }
 
     .brand {
-
         width: 100%;
-
         text-align: center;
+    }
 
+    .featured-game {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-artwork {
+        min-height: 400px;
+    }
+
+    .game-artwork-content {
+        min-height: 350px;
+    }
+
+    .featured-information {
+        padding: 45px 35px;
+    }
+
+    .featured-game + .featured-game {
+        margin-top: 35px;
     }
 
 }
 
 
-/* ==========================================
-   MOBILE RESPONSIVE DESIGN
-   ========================================== */
+/* =========================================================
+   29. MOBILE RESPONSIVE DESIGN
+   ========================================================= */
 
 @media (max-width: 700px) {
 
     nav {
-
         gap: 18px;
-
         padding: 20px;
-
     }
 
     .nav-links {
-
         gap: 18px;
-
         flex-wrap: wrap;
-
         justify-content: center;
-
     }
 
     .nav-links a {
-
         font-size: 11px;
-
     }
+
+    /* Hero */
 
     .hero {
-
         min-height: 85svh;
-
-        padding:
-            70px 15px 100px;
-
+        padding: 70px 15px 100px;
     }
-
-    /*
-     * Mobile Hero Stage
-     */
 
     .hero-stage {
-
         height: min(40svh, 340px);
-
         min-height: 200px;
-
         margin-bottom: 24px;
-
     }
-
-    /*
-     * Mobile Moon
-     */
 
     .moon-container {
-
-        width:
-            min(75vw, 340px, 38svh);
-
+        width: min(75vw, 340px, 38svh);
     }
-
-    /*
-     * Mobile Logo
-     */
 
     .hero-logo-container {
-
         width: 90vw;
-
         height: 100%;
-
     }
-
-    /*
-     * Mobile Torii
-     */
 
     .torii {
-
         width: 85vw;
-
         height: 220px;
-
         bottom: -5%;
-
     }
-
-    /*
-     * Mobile Slogan
-     */
 
     .hero-subtitle {
-
         font-size: 13px;
-
         letter-spacing: 3px;
-
     }
 
-    /*
-     * Mobile Intro
-     */
+    /* Intro */
 
     .intro-title {
-
         letter-spacing: 3px;
-
     }
 
     .intro-subtitle {
-
         letter-spacing: 2px;
-
     }
 
     .skip-intro {
-
         right: 20px;
-
         bottom: 20px;
-
     }
 
-    /*
-     * Mobile Sections
-     */
+    /* Sections */
 
     .section {
-
         padding: 80px 20px;
+    }
 
+    /* Games */
+
+    .featured-artwork {
+        min-height: 340px;
+    }
+
+    .game-artwork-content {
+        min-height: 300px;
+        padding: 35px 15px;
+    }
+
+    .game-artwork-title strong {
+        font-size: clamp(48px, 13vw, 80px);
+    }
+
+    .featured-information {
+        padding: 35px 25px;
+    }
+
+    .game-details {
+        grid-template-columns: 1fr;
+    }
+
+    .game-actions {
+        flex-direction: column;
+    }
+
+    .game-action {
+        width: 100%;
+    }
+
+    .featured-game + .featured-game {
+        margin-top: 30px;
+    }
+
+    /* Upcoming Games */
+
+    .upcoming-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .upcoming-heading {
+        margin-top: 75px;
+    }
+
+    /* Modal */
+
+    .modal-content {
+        padding: 55px 25px 35px;
     }
 
 }
 
 
-/* ==========================================
-   SHORT VIEWPORTS
-
-   Verhindert zu grosse Monde bei
-   niedrigen Browserfenstern.
-   ========================================== */
+/* =========================================================
+   30. SHORT VIEWPORTS
+   ========================================================= */
 
 @media (max-height: 650px) {
 
     .hero {
-
         min-height: 650px;
-
     }
 
     .hero-stage {
-
         height: 270px;
-
         min-height: 0;
-
     }
 
     .moon-container {
-
         width: min(36vw, 260px);
-
     }
 
 }
 
 
-/* ==========================================
-   ACCESSIBILITY
+/* =========================================================
+   31. ACCESSIBILITY
    REDUCED MOTION
-   ========================================== */
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
     *,
     *::before,
     *::after {
-
-        animation-duration:
-            0.01ms !important;
-
-        animation-iteration-count:
-            1 !important;
-
-        transition-duration:
-            0.01ms !important;
-
-        scroll-behavior:
-            auto !important;
-
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 
     .intro-logo,
     .intro-title,
     .intro-subtitle {
-
         opacity: 1;
-
     }
 
     .petal {
-
         display: none;
-
     }
 
 }
