@@ -4,7 +4,7 @@
 <head>
     <!-- ==========================================
          BLACK SORA STUDIOS
-         JAPANESE NIGHT V6
+         JAPANESE NIGHT V7
          ========================================== -->
 
     <meta charset="UTF-8">
@@ -39,12 +39,12 @@
     >
 
     <!-- ==========================================
-         EXTERNAL CSS
+         EXTERNAL STYLESHEET
          ========================================== -->
 
     <link
         rel="stylesheet"
-        href="css/style.css?v=6"
+        href="css/style.css?v=7"
     >
 
 </head>
@@ -206,19 +206,9 @@
 
             <div class="hero-content">
 
-                <!--
-                    HERO STAGE
-
-                    Mond und Logo befinden sich
-                    gemeinsam in diesem Bereich.
-
-                    Dadurch bleiben sie beim
-                    Vergrössern des Browserfensters
-                    zusammen positioniert.
-
-                    Der Slogan steht ausserhalb
-                    dieses Bereichs.
-                -->
+                <!-- ==================================
+                     HERO STAGE
+                     ================================== -->
 
                 <div class="hero-stage">
 
@@ -231,11 +221,15 @@
                         aria-hidden="true"
                     >
 
+                        <!-- Silver Moon -->
+
                         <img
                             src="assets/backgrounds/silver-moon.png"
                             class="moon-image silver-moon-image"
                             alt=""
                         >
+
+                        <!-- Blood Moon -->
 
                         <img
                             src="assets/backgrounds/blood-moon.png"
@@ -306,7 +300,7 @@
         </section>
 
         <!-- ======================================
-             GAMES SECTION
+             GAMES SECTION V7
              ====================================== -->
 
         <section
@@ -314,70 +308,310 @@
             id="games"
         >
 
-            <h2>
-                OUR GAMES
-            </h2>
+            <!-- ==================================
+                 SECTION HEADING
+                 ================================== -->
 
-            <p class="section-description">
+            <div class="section-heading">
 
-                Explore the worlds of Black Sora Studios.
+                <span class="section-eyebrow">
+                    ENTER OUR WORLDS
+                </span>
 
-                Every adventure has a story.
+                <h2>
+                    OUR GAMES
+                </h2>
 
-                Every legend has a beginning.
+                <p class="section-description">
+                    Every adventure has a story.
+                    Every legend has a beginning.
+                </p>
 
-            </p>
+            </div>
 
-            <div class="game-grid">
+            <!-- ==================================
+                 FEATURED GAME
+                 LIFE OF DAWIT: ORIGINS
+                 ================================== -->
 
-                <!-- ==================================
-                     LIFE OF DAWIT: ORIGINS
-                     ================================== -->
+            <article class="featured-game">
 
-                <article class="game-card">
+                <!-- ==============================
+                     GAME ARTWORK
+                     ============================== -->
+
+                <div class="featured-artwork">
+
+                    <div
+                        class="artwork-glow"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div class="game-artwork-content">
+
+                        <span class="game-artwork-label">
+                            BLACK SORA STUDIOS PRESENTS
+                        </span>
+
+                        <div class="game-artwork-title">
+
+                            <span>
+                                LIFE OF
+                            </span>
+
+                            <strong>
+                                DAWIT
+                            </strong>
+
+                            <span>
+                                ORIGINS
+                            </span>
+
+                        </div>
+
+                        <div
+                            class="artwork-decoration"
+                            aria-hidden="true"
+                        >
+                            ✦
+                        </div>
+
+                        <span class="artwork-bottom">
+                            EVERY LEGEND HAS A BEGINNING
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- ==============================
+                     GAME INFORMATION
+                     ============================== -->
+
+                <div class="featured-information">
+
+                    <!-- Badges -->
+
+                    <div class="game-badges">
+
+                        <span class="game-badge featured-badge">
+                            FEATURED GAME
+                        </span>
+
+                        <span class="game-badge">
+                            IN DEVELOPMENT
+                        </span>
+
+                    </div>
+
+                    <!-- Game Title -->
 
                     <h3>
-                        LIFE OF DAWIT: ORIGINS
+                        LIFE OF DAWIT:
+                        <span>ORIGINS</span>
                     </h3>
 
-                    <p>
+                    <!-- Tagline -->
 
-                        Every legend has a beginning.
+                    <p class="game-tagline">
+                        Every Legend Has a Beginning.
+                    </p>
 
-                        Discover an unforgettable adventure
-                        filled with challenges, humor
-                        and unexpected surprises.
+                    <!-- Description -->
+
+                    <p class="game-description">
+
+                        Step into the world of Dawit and
+                        discover an unforgettable adventure
+                        filled with unexpected challenges,
+                        hilarious moments and unique
+                        characters.
 
                     </p>
 
-                    <span class="game-status">
-                        COMING SOON
-                    </span>
+                    <p class="game-description">
+
+                        From Donkey Business to
+                        Grand Theft Määh, every adventure
+                        brings something unexpected.
+
+                    </p>
+
+                    <!-- ==============================
+                         GAME DETAILS
+                         ============================== -->
+
+                    <div class="game-details">
+
+                        <div class="game-detail">
+
+                            <span class="detail-label">
+                                PLATFORM
+                            </span>
+
+                            <span class="detail-value">
+                                Windows
+                            </span>
+
+                        </div>
+
+                        <div class="game-detail">
+
+                            <span class="detail-label">
+                                STATUS
+                            </span>
+
+                            <span class="detail-value">
+                                In Development
+                            </span>
+
+                        </div>
+
+                        <div class="game-detail">
+
+                            <span class="detail-label">
+                                STUDIO
+                            </span>
+
+                            <span class="detail-value">
+                                Black Sora Studios
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ==============================
+                         GAME ACTIONS
+                         ============================== -->
+
+                    <div class="game-actions">
+
+                        <!-- Trailer -->
+
+                        <button
+                            type="button"
+                            class="game-action primary-action"
+                            id="trailerButton"
+                        >
+                            ▶ WATCH TRAILER
+                        </button>
+
+                        <!-- Download -->
+
+                        <button
+                            type="button"
+                            class="game-action secondary-action"
+                            id="downloadButton"
+                        >
+                            ↓ DOWNLOAD
+                        </button>
+
+                    </div>
+
+                    <p class="release-note">
+                        Official release coming soon.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- ==================================
+                 UPCOMING GAMES
+                 ================================== -->
+
+            <div class="upcoming-heading">
+
+                <span class="section-eyebrow">
+                    MORE ADVENTURES AWAIT
+                </span>
+
+                <h3>
+                    COMING NEXT
+                </h3>
+
+            </div>
+
+            <div class="upcoming-grid">
+
+                <!-- ==============================
+                     FUTURE GAME
+                     ============================== -->
+
+                <article class="upcoming-card">
+
+                    <div class="upcoming-artwork">
+
+                        <span
+                            class="upcoming-symbol"
+                            aria-hidden="true"
+                        >
+                            ✦
+                        </span>
+
+                        <span class="upcoming-status">
+                            COMING SOON
+                        </span>
+
+                    </div>
+
+                    <div class="upcoming-content">
+
+                        <h4>
+                            NEXT ADVENTURE
+                        </h4>
+
+                        <p>
+                            A new world is waiting
+                            to be discovered.
+                        </p>
+
+                        <span class="upcoming-category">
+                            FUTURE PROJECT
+                        </span>
+
+                    </div>
 
                 </article>
 
-                <!-- ==================================
-                     FUTURE GAME
-                     ================================== -->
+                <!-- ==============================
+                     BROWSER GAMES
+                     ============================== -->
 
-                <article class="game-card">
+                <article class="upcoming-card">
 
-                    <h3>
-                        NEXT ADVENTURE
-                    </h3>
+                    <div class="upcoming-artwork browser-artwork">
 
-                    <p>
+                        <span
+                            class="upcoming-symbol"
+                            aria-hidden="true"
+                        >
+                            ◈
+                        </span>
 
-                        New worlds are waiting to be discovered.
+                        <span class="upcoming-status">
+                            COMING SOON
+                        </span>
 
-                        Stay tuned for upcoming projects
-                        from Black Sora Studios.
+                    </div>
 
-                    </p>
+                    <div class="upcoming-content">
 
-                    <span class="game-status">
-                        IN DEVELOPMENT
-                    </span>
+                        <h4>
+                            PLAY ONLINE
+                        </h4>
+
+                        <p>
+                            Discover browser-based games
+                            directly on our website.
+                        </p>
+
+                        <span class="upcoming-category">
+                            BROWSER GAMES
+                        </span>
+
+                    </div>
 
                 </article>
 
@@ -393,6 +627,10 @@
             class="section about"
             id="about"
         >
+
+            <span class="section-eyebrow">
+                THE STUDIO
+            </span>
 
             <h2>
                 ABOUT BLACK SORA STUDIOS
@@ -422,6 +660,58 @@
     </main>
 
     <!-- ==========================================
+         GAME MODAL
+         ========================================== -->
+
+    <div
+        class="modal-overlay"
+        id="gameModal"
+        hidden
+    >
+
+        <div
+            class="modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+        >
+
+            <!-- Close Button -->
+
+            <button
+                class="modal-close"
+                id="closeModal"
+                type="button"
+                aria-label="Close dialog"
+            >
+                ×
+            </button>
+
+            <span class="section-eyebrow">
+                LIFE OF DAWIT: ORIGINS
+            </span>
+
+            <h2 id="modalTitle">
+                COMING SOON
+            </h2>
+
+            <p id="modalDescription">
+                Something legendary is coming.
+            </p>
+
+            <button
+                class="game-action primary-action"
+                id="modalOkay"
+                type="button"
+            >
+                GOT IT
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
          FOOTER
          ========================================== -->
 
@@ -433,306 +723,20 @@
     </footer>
 
     <!-- ==========================================
-         JAVASCRIPT
+         EXTERNAL JAVASCRIPT
          ========================================== -->
 
-    <script>
-
-        /* ======================================
-           ORIGINAL LOGO PATHS
-           ====================================== */
-
-        const logoBlack =
-            "assets/logos/Black%20Sora%20Studios_LOGO_v4_4t.png";
-
-        const logoSilver =
-            "assets/logos/Black%20Sora%20Studios_LOGO_v4_3t.png";
-
-        const introLogo =
-            document.getElementById("introLogo");
-
-        const moonToggle =
-            document.getElementById("moonToggle");
-
-        /* ======================================
-           MOON THEME CONTROLLER
-           ====================================== */
-
-        /*
-         * false = Silver Moon
-         * true  = Blood Moon
-         */
-
-        function setMoonTheme(bloodMoon) {
-
-            // Theme-Klasse setzen
-            document.body.classList.toggle(
-                "blood-moon",
-                bloodMoon
-            );
-
-            // Regler synchronisieren
-            moonToggle.checked = bloodMoon;
-
-            // Intro-Logo anpassen
-            const selectedLogo = bloodMoon
-                ? logoSilver
-                : logoBlack;
-
-            if (
-                introLogo.getAttribute("src")
-                !== selectedLogo
-            ) {
-                introLogo.src = selectedLogo;
-            }
-
-            // Theme speichern
-            try {
-
-                localStorage.setItem(
-                    "blackSoraMoonTheme",
-                    bloodMoon ? "blood" : "silver"
-                );
-
-            } catch (error) {
-
-                console.warn(
-                    "Theme preference could not be saved."
-                );
-
-            }
-
-        }
-
-        /* ======================================
-           SAVED THEME
-           ====================================== */
-
-        let savedTheme = "silver";
-
-        try {
-
-            savedTheme =
-                localStorage.getItem(
-                    "blackSoraMoonTheme"
-                ) || "silver";
-
-        } catch (error) {
-
-            savedTheme = "silver";
-
-        }
-
-        // Gespeicherte Auswahl anwenden
-        setMoonTheme(savedTheme === "blood");
-
-        /* ======================================
-           THEME SWITCH EVENT
-           ====================================== */
-
-        moonToggle.addEventListener(
-            "change",
-            function () {
-
-                setMoonTheme(this.checked);
-
-            }
-        );
-
-        /* ======================================
-           CINEMATIC INTRO CONTROLLER
-           ====================================== */
-
-        const intro =
-            document.getElementById("intro");
-
-        const skipButton =
-            document.getElementById("skipIntro");
-
-        let introTimer;
-
-        let closing = false;
-
-        /*
-         * Intro beenden
-         */
-
-        function closeIntro() {
-
-            if (closing) {
-                return;
-            }
-
-            closing = true;
-
-            clearTimeout(introTimer);
-
-            intro.classList.add("hidden");
-
-            // Für aktuelle Sitzung speichern
-            try {
-
-                sessionStorage.setItem(
-                    "blackSoraIntroSeen",
-                    "true"
-                );
-
-            } catch (error) {
-
-                console.warn(
-                    "Session storage unavailable."
-                );
-
-            }
-
-            // Intro nach Überblendung entfernen
-            setTimeout(() => {
-
-                intro.remove();
-
-            }, 1300);
-
-        }
-
-        /* ======================================
-           INTRO SESSION CHECK
-           ====================================== */
-
-        let alreadySeen = false;
-
-        try {
-
-            alreadySeen =
-                sessionStorage.getItem(
-                    "blackSoraIntroSeen"
-                ) === "true";
-
-        } catch (error) {
-
-            alreadySeen = false;
-
-        }
-
-        if (alreadySeen) {
-
-            // Intro bereits gesehen
-            intro.remove();
-
-        } else {
-
-            // Automatisch nach fünf Sekunden
-            introTimer =
-                setTimeout(closeIntro, 5000);
-
-            // Manuell überspringen
-            skipButton.addEventListener(
-                "click",
-                closeIntro
-            );
-
-        }
-
-        /* ======================================
-           CHERRY BLOSSOM GENERATOR
-           ====================================== */
-
-        const petalContainer =
-            document.getElementById(
-                "petal-container"
-            );
-
-        const reducedMotion =
-            window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches;
-
-        /*
-         * Erzeugt animierte Kirschblüten.
-         *
-         * Jede Blüte erhält:
-         * - Zufällige Position
-         * - Zufällige Grösse
-         * - Zufällige Geschwindigkeit
-         * - Zufällige Startverzögerung
-         */
-
-        function createPetals() {
-
-            if (reducedMotion) {
-                return;
-            }
-
-            const petalCount = 30;
-
-            for (
-                let i = 0;
-                i < petalCount;
-                i++
-            ) {
-
-                const petal =
-                    document.createElement("span");
-
-                petal.className = "petal";
-
-                const left =
-                    Math.random() * 100;
-
-                const duration =
-                    10 + Math.random() * 14;
-
-                const delay =
-                    Math.random() * -24;
-
-                const size =
-                    6 + Math.random() * 12;
-
-                petal.style.left =
-                    left + "%";
-
-                petal.style.width =
-                    size + "px";
-
-                petal.style.height =
-                    size * 1.4 + "px";
-
-                petal.style.animationDuration =
-                    duration + "s";
-
-                petal.style.animationDelay =
-                    delay + "s";
-
-                petalContainer.appendChild(petal);
-
-            }
-
-        }
-
-        createPetals();
-
-        /* ======================================
-           IMAGE ERROR HANDLING
-           ====================================== */
-
-        document.querySelectorAll(
-            ".intro-logo, .hero-logo, .moon-image"
-        ).forEach((image) => {
-
-            image.addEventListener(
-                "error",
-                () => {
-
-                    console.warn(
-                        "Image could not be loaded:",
-                        image.src
-                    );
-
-                }
-            );
-
-        });
-
-    </script>
+    <!-- Cinematic Intro Controller -->
+    <script
+        src="js/intro.js"
+        defer
+    ></script>
+
+    <!-- Main Website Controller -->
+    <script
+        src="js/main.js"
+        defer
+    ></script>
 
 </body>
 </html>
