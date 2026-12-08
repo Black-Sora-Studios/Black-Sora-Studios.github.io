@@ -1,8 +1,9 @@
 /* =========================================================
    BLACK SORA STUDIOS
-   JAPANESE NIGHT V9.2
+   VERSION 9.4
 
-   OFFICIAL GAME ARTWORK EDITION
+   OFFICIAL GAME ARTWORK
+   VERTICAL GAME CARD LAYOUT
 
    Datei: css/style.css
    ========================================================= */
@@ -374,6 +375,13 @@ body.blood-moon .hero {
    7. RESPONSIVE HERO STAGE
    ========================================================= */
 
+/*
+ * Mond und Logo teilen sich einen
+ * gemeinsamen Bereich.
+
+ * Der Slogan bleibt darunter.
+ */
+
 .hero-stage {
     position: relative;
 
@@ -624,7 +632,6 @@ body.blood-moon .torii {
 
 .torii-top::after {
     content: "";
-
     position: absolute;
     left: 8%;
     top: 25px;
@@ -865,17 +872,26 @@ body.blood-moon .torii {
 
 /* =========================================================
    17. FEATURED GAME CARDS
+   VERTICAL LAYOUT
    ========================================================= */
 
+/*
+ * WICHTIG:
+ *
+ * Artwork oben.
+ * Beschreibung darunter.
+ * Download-Button unten.
+ */
+
 .featured-game {
-    display: grid;
+    display: flex;
+    flex-direction: column;
 
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
+    width: 100%;
+    max-width: 900px;
 
-    max-width: 1200px;
-    margin: 0 auto;
+    margin-left: auto;
+    margin-right: auto;
 
     overflow: hidden;
 
@@ -892,9 +908,13 @@ body.blood-moon .torii {
         transform 0.4s;
 }
 
+/* Abstand zwischen den Spielen */
+
 .featured-game + .featured-game {
     margin-top: 55px;
 }
+
+/* Hover */
 
 .featured-game:hover {
     border-color: var(--accent);
@@ -911,11 +931,11 @@ body.blood-moon .torii {
    ========================================================= */
 
 /*
- * Die Bilder werden vollständig angezeigt.
+ * Das Artwork befindet sich oben
+ * und nimmt die gesamte Kartenbreite ein.
  *
- * object-fit: contain verhindert,
- * dass Schriftzüge oder Charaktere
- * abgeschnitten werden.
+ * Keine feste Höhe.
+ * Keine seitliche Beschneidung.
  */
 
 .featured-artwork {
@@ -925,35 +945,46 @@ body.blood-moon .torii {
     align-items: center;
     justify-content: center;
 
-    min-width: 0;
-    min-height: 550px;
+    width: 100%;
+    height: auto;
 
+    min-height: 0;
+
+    padding: 0;
     overflow: hidden;
 }
 
 /*
- * Offizielles Cover-Bild.
+ * Bild behält sein Original-Seitenverhältnis.
  */
 
 .official-game-cover {
     display: block;
 
     width: 100%;
-    height: 100%;
+    height: auto;
+
+    max-width: 100%;
+    max-height: none;
 
     object-fit: contain;
     object-position: center;
+
+    border-radius: 0;
 
     transition:
         transform 0.6s ease;
 }
 
 /*
- * Leichter Zoom beim Hover.
+ * Kein Zoom beim Hover.
+ *
+ * Dadurch werden weder Schriftzüge
+ * noch Charaktere abgeschnitten.
  */
 
 .featured-game:hover .official-game-cover {
-    transform: scale(1.03);
+    transform: none;
 }
 
 
@@ -979,13 +1010,22 @@ body.blood-moon .torii {
    21. FEATURED GAME INFORMATION
    ========================================================= */
 
+/*
+ * Die Informationen stehen vollständig
+ * unter dem Artwork.
+ */
+
 .featured-information {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    align-items: flex-start;
 
-    padding: 55px 50px;
+    width: 100%;
+
+    padding: 45px 50px;
 }
+
+/* Badges */
 
 .game-badges {
     display: flex;
@@ -1013,10 +1053,14 @@ body.blood-moon .torii {
     color: var(--accent-light);
 }
 
+/* Game Title */
+
 .featured-information h3 {
     font-size: clamp(28px, 3vw, 45px);
     line-height: 1.2;
     letter-spacing: 2px;
+
+    text-align: left;
 }
 
 .featured-information h3 span {
@@ -1024,13 +1068,19 @@ body.blood-moon .torii {
     color: var(--accent-light);
 }
 
+/* Tagline */
+
 .game-tagline {
     margin-top: 20px;
 
     color: var(--accent-light);
     font-size: 15px;
     letter-spacing: 2px;
+
+    text-align: left;
 }
+
+/* Description */
 
 .game-description {
     margin-top: 22px;
@@ -1038,6 +1088,8 @@ body.blood-moon .torii {
     color: #b8b8c0;
     line-height: 1.9;
     font-size: 14px;
+
+    text-align: left;
 }
 
 
@@ -1048,6 +1100,8 @@ body.blood-moon .torii {
 .game-details {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+
+    width: 100%;
 
     gap: 15px;
 
@@ -1131,8 +1185,11 @@ body.blood-moon .torii {
         0 0 25px var(--accent-glow);
 }
 
+/* Release Note */
+
 .release-note {
     margin-top: 22px;
+
     color: #777783;
     font-size: 12px;
     line-height: 1.7;
@@ -1161,7 +1218,7 @@ body.blood-moon .torii {
 
     gap: 30px;
 
-    max-width: 1200px;
+    max-width: 900px;
     margin: 0 auto;
 }
 
@@ -1314,15 +1371,15 @@ footer {
     }
 
     .featured-game {
-        grid-template-columns: 1fr;
+        max-width: 100%;
     }
 
     .featured-artwork {
-        min-height: 400px;
+        min-height: 0;
     }
 
     .featured-information {
-        padding: 45px 35px;
+        padding: 40px 35px;
     }
 
     .featured-game + .featured-game {
@@ -1407,22 +1464,27 @@ footer {
         padding: 80px 20px;
     }
 
-    /* Game Artwork */
+    /* Game Cards */
+
+    .featured-game {
+        max-width: 100%;
+    }
 
     .featured-artwork {
-        min-height: 280px;
+        min-height: 0;
+        padding: 0;
     }
 
     .official-game-cover {
         width: 100%;
-        height: 100%;
-        object-fit: contain;
+        height: auto;
+        max-height: none;
     }
 
     /* Game Information */
 
     .featured-information {
-        padding: 35px 25px;
+        padding: 30px 25px;
     }
 
     .featured-information h3 {
@@ -1435,6 +1497,7 @@ footer {
 
     .game-actions {
         flex-direction: column;
+        width: 100%;
     }
 
     .game-action {
@@ -1442,7 +1505,7 @@ footer {
     }
 
     .featured-game + .featured-game {
-        margin-top: 30px;
+        margin-top: 35px;
     }
 
     /* Upcoming Games */
@@ -1504,113 +1567,6 @@ footer {
 
     .petal {
         display: none;
-    }
-
-}
-/* ==========================================
-   BLACK SORA STUDIOS V9.3
-   GAME ARTWORK SCALING FIX
-   ========================================== */
-
-/*
- * Artwork-Bereich:
- * Nicht mehr auf die gesamte Kartenhöhe
- * strecken.
- */
-
-.featured-artwork {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 0;
-    height: auto;
-
-    padding: 20px;
-
-    overflow: hidden;
-
-    background: #141414;
-}
-
-/*
- * Beide Bilder:
- * Originales Seitenverhältnis beibehalten.
- */
-
-.official-game-cover {
-    display: block;
-
-    width: 100%;
-    height: auto;
-
-    max-width: 100%;
-    max-height: 350px;
-
-    object-fit: contain;
-    object-position: center;
-
-    border-radius: 8px;
-
-    transition: transform 0.6s ease;
-}
-
-/*
- * LOD: Bibliothek
- */
-
-.lod-artwork {
-    background: #24170d;
-}
-
-/*
- * LOD Origin: Eritrea
- */
-
-.origins-artwork {
-    background: #30202c;
-}
-
-/*
- * Dezenter Hover-Effekt
- */
-
-.featured-game:hover .official-game-cover {
-    transform: scale(1.02);
-}
-
-/*
- * Tablet
- */
-
-@media (max-width: 900px) {
-
-    .featured-artwork {
-        min-height: 0;
-        padding: 20px;
-    }
-
-    .official-game-cover {
-        max-height: 320px;
-    }
-
-}
-
-/*
- * Smartphone
- */
-
-@media (max-width: 700px) {
-
-    .featured-artwork {
-        min-height: 0;
-        padding: 12px;
-    }
-
-    .official-game-cover {
-        max-height: 260px;
     }
 
 }
