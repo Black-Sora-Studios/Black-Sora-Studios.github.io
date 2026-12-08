@@ -1507,3 +1507,110 @@ footer {
     }
 
 }
+/* ==========================================
+   BLACK SORA STUDIOS V9.3
+   GAME ARTWORK SCALING FIX
+   ========================================== */
+
+/*
+ * Artwork-Bereich:
+ * Nicht mehr auf die gesamte Kartenhöhe
+ * strecken.
+ */
+
+.featured-artwork {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 0;
+    height: auto;
+
+    padding: 20px;
+
+    overflow: hidden;
+
+    background: #141414;
+}
+
+/*
+ * Beide Bilder:
+ * Originales Seitenverhältnis beibehalten.
+ */
+
+.official-game-cover {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 350px;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: 8px;
+
+    transition: transform 0.6s ease;
+}
+
+/*
+ * LOD: Bibliothek
+ */
+
+.lod-artwork {
+    background: #24170d;
+}
+
+/*
+ * LOD Origin: Eritrea
+ */
+
+.origins-artwork {
+    background: #30202c;
+}
+
+/*
+ * Dezenter Hover-Effekt
+ */
+
+.featured-game:hover .official-game-cover {
+    transform: scale(1.02);
+}
+
+/*
+ * Tablet
+ */
+
+@media (max-width: 900px) {
+
+    .featured-artwork {
+        min-height: 0;
+        padding: 20px;
+    }
+
+    .official-game-cover {
+        max-height: 320px;
+    }
+
+}
+
+/*
+ * Smartphone
+ */
+
+@media (max-width: 700px) {
+
+    .featured-artwork {
+        min-height: 0;
+        padding: 12px;
+    }
+
+    .official-game-cover {
+        max-height: 260px;
+    }
+
+}
