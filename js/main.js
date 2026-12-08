@@ -1,22 +1,21 @@
 /* =========================================================
    BLACK SORA STUDIOS
    MAIN JAVASCRIPT CONTROLLER
-   VERSION 9.0
+   VERSION 9.1
 
    Datei: js/main.js
 
    Funktionen:
+
    1. Silver Moon / Blood Moon
    2. Theme speichern
-   3. Studio-Logo wechseln
-   4. Kirschblüten erzeugen
-   5. LOD Trailer
-   6. LOD Origins Trailer
-   7. Dialogfenster und Tastatursteuerung
-   8. Bildfehler erkennen
+   3. Theme wiederherstellen
+   4. Studio-Logo wechseln
+   5. Kirschblüten erzeugen
+   6. Bildfehler erkennen
 
-   Beide Game-Downloads erfolgen direkt
-   über GitHub-Release-Links in index.html.
+   Beide Spiele werden direkt über
+   GitHub Releases heruntergeladen.
 
    Die Introanimation wird separat
    durch js/intro.js gesteuert.
@@ -26,10 +25,14 @@
 
 
 /* =========================================================
-   CONFIGURATION
+   1. CONFIGURATION
    ========================================================= */
 
 const BLACK_SORA_CONFIG = {
+
+    /* -----------------------------------------
+       ORIGINAL STUDIO LOGOS
+       ----------------------------------------- */
 
     logos: {
 
@@ -41,6 +44,10 @@ const BLACK_SORA_CONFIG = {
 
     },
 
+    /* -----------------------------------------
+       MOON THEME
+       ----------------------------------------- */
+
     theme: {
 
         storageKey:
@@ -50,6 +57,10 @@ const BLACK_SORA_CONFIG = {
             "silver"
 
     },
+
+    /* -----------------------------------------
+       CHERRY BLOSSOMS
+       ----------------------------------------- */
 
     petals: {
 
@@ -71,32 +82,34 @@ const BLACK_SORA_CONFIG = {
 
 
 /* =========================================================
-   MAIN INITIALIZATION
+   2. MAIN INITIALIZATION
    ========================================================= */
 
 function initializeBlackSoraStudios() {
 
     console.info(
-        "[Black Sora Studios] Initializing V9..."
+        "[Black Sora Studios] Initializing V9.1..."
     );
+
+    /*
+     * Website-Funktionen initialisieren.
+     */
 
     initializeMoonTheme();
 
     initializeCherryBlossoms();
 
-    initializeGameModal();
-
     initializeImageErrorHandling();
 
     console.info(
-        "[Black Sora Studios] V9 initialized."
+        "[Black Sora Studios] V9.1 initialized."
     );
 
 }
 
 
 /* =========================================================
-   MOON THEME CONTROLLER
+   3. MOON THEME CONTROLLER
    ========================================================= */
 
 function initializeMoonTheme() {
@@ -107,6 +120,10 @@ function initializeMoonTheme() {
     const introLogo =
         document.getElementById("introLogo");
 
+    /*
+     * Prüfen, ob der Theme-Regler existiert.
+     */
+
     if (!moonToggle) {
 
         console.warn(
@@ -116,6 +133,10 @@ function initializeMoonTheme() {
         return;
 
     }
+
+    /*
+     * Doppelte Initialisierung verhindern.
+     */
 
     if (
         moonToggle.dataset.initialized === "true"
@@ -134,17 +155,27 @@ function initializeMoonTheme() {
 
     function applyMoonTheme(bloodMoon) {
 
+        /*
+         * false = Silver Moon
+         * true  = Blood Moon
+         */
+
         document.body.classList.toggle(
             "blood-moon",
             bloodMoon
         );
 
+        /*
+         * Regler synchronisieren.
+         */
+
         moonToggle.checked = bloodMoon;
 
         /*
-         * Intro-Logo wechseln.
+         * Intro-Logo passend zum Theme wechseln.
          *
-         * Die Hero-Logos wechseln über CSS.
+         * Die beiden Hero-Logos wechseln
+         * weiterhin automatisch über CSS.
          */
 
         if (introLogo) {
@@ -165,7 +196,7 @@ function initializeMoonTheme() {
         }
 
         /*
-         * Auswahl speichern.
+         * Auswahl im Browser speichern.
          */
 
         try {
@@ -218,6 +249,10 @@ function initializeMoonTheme() {
 
     }
 
+    /*
+     * Gespeichertes Theme anwenden.
+     */
+
     applyMoonTheme(
         savedTheme === "blood"
     );
@@ -242,7 +277,7 @@ function initializeMoonTheme() {
 
 
 /* =========================================================
-   CHERRY BLOSSOM GENERATOR
+   4. CHERRY BLOSSOM GENERATOR
    ========================================================= */
 
 function initializeCherryBlossoms() {
@@ -251,6 +286,10 @@ function initializeCherryBlossoms() {
         document.getElementById(
             "petal-container"
         );
+
+    /*
+     * Container prüfen.
+     */
 
     if (!petalContainer) {
 
@@ -261,6 +300,10 @@ function initializeCherryBlossoms() {
         return;
 
     }
+
+    /*
+     * Doppelte Kirschblüten verhindern.
+     */
 
     if (
         petalContainer.dataset.initialized === "true"
@@ -305,7 +348,7 @@ function initializeCherryBlossoms() {
 
 
     /* =====================================================
-       CREATE PETALS
+       CREATE CHERRY BLOSSOMS
        ===================================================== */
 
     const settings =
@@ -320,13 +363,25 @@ function initializeCherryBlossoms() {
         i++
     ) {
 
+        /*
+         * Neue Kirschblüte erstellen.
+         */
+
         const petal =
             document.createElement("span");
 
         petal.className = "petal";
 
+        /*
+         * Zufällige horizontale Position.
+         */
+
         const left =
             randomBetween(0, 100);
+
+        /*
+         * Unterschiedliche Fallgeschwindigkeiten.
+         */
 
         const duration =
             randomBetween(
@@ -334,17 +389,31 @@ function initializeCherryBlossoms() {
                 settings.maximumDuration
             );
 
+        /*
+         * Negative Verzögerung sorgt dafür,
+         * dass die Blüten bereits beim Laden
+         * über den Bildschirm verteilt sind.
+         */
+
         const delay =
             randomBetween(
                 -settings.maximumDelay,
                 0
             );
 
+        /*
+         * Unterschiedliche Grössen.
+         */
+
         const size =
             randomBetween(
                 settings.minimumSize,
                 settings.maximumSize
             );
+
+        /*
+         * CSS-Eigenschaften setzen.
+         */
 
         petal.style.left =
             left + "%";
@@ -361,9 +430,17 @@ function initializeCherryBlossoms() {
         petal.style.animationDelay =
             delay + "s";
 
+        /*
+         * Kirschblüte zum Fragment hinzufügen.
+         */
+
         fragment.appendChild(petal);
 
     }
+
+    /*
+     * Alle Kirschblüten gemeinsam einfügen.
+     */
 
     petalContainer.appendChild(fragment);
 
@@ -377,284 +454,14 @@ function initializeCherryBlossoms() {
 
 
 /* =========================================================
-   GAME MODAL CONTROLLER
-   ========================================================= */
-
-function initializeGameModal() {
-
-    /* =====================================================
-       MODAL ELEMENTS
-       ===================================================== */
-
-    const gameModal =
-        document.getElementById("gameModal");
-
-    const modalTitle =
-        document.getElementById("modalTitle");
-
-    const modalDescription =
-        document.getElementById("modalDescription");
-
-    const closeModalButton =
-        document.getElementById("closeModal");
-
-    const modalOkay =
-        document.getElementById("modalOkay");
-
-
-    /* =====================================================
-       TRAILER BUTTONS
-       ===================================================== */
-
-    const lodTrailerButton =
-        document.getElementById("lodTrailerButton");
-
-    const originsTrailerButton =
-        document.getElementById("trailerButton");
-
-
-    /* =====================================================
-       VALIDATION
-       ===================================================== */
-
-    if (
-        !gameModal ||
-        !modalTitle ||
-        !modalDescription ||
-        !closeModalButton ||
-        !modalOkay
-    ) {
-
-        console.warn(
-            "[Black Sora Studios] Game modal elements not found."
-        );
-
-        return;
-
-    }
-
-    if (
-        gameModal.dataset.initialized === "true"
-    ) {
-
-        return;
-
-    }
-
-    gameModal.dataset.initialized = "true";
-
-
-    /* =====================================================
-       MODAL STATE
-       ===================================================== */
-
-    let previousFocus = null;
-
-
-    /* =====================================================
-       OPEN GAME MODAL
-       ===================================================== */
-
-    function openGameModal(title, description) {
-
-        previousFocus =
-            document.activeElement;
-
-        modalTitle.textContent =
-            title;
-
-        modalDescription.textContent =
-            description;
-
-        gameModal.hidden = false;
-
-        document.body.classList.add(
-            "modal-open"
-        );
-
-        closeModalButton.focus();
-
-    }
-
-
-    /* =====================================================
-       CLOSE GAME MODAL
-       ===================================================== */
-
-    function closeGameModal() {
-
-        gameModal.hidden = true;
-
-        document.body.classList.remove(
-            "modal-open"
-        );
-
-        if (
-            previousFocus &&
-            typeof previousFocus.focus === "function"
-        ) {
-
-            previousFocus.focus();
-
-        }
-
-    }
-
-
-    /* =====================================================
-       LIFE OF DAWIT - TRAILER
-       ===================================================== */
-
-    if (lodTrailerButton) {
-
-        lodTrailerButton.addEventListener(
-            "click",
-            function () {
-
-                openGameModal(
-
-                    "LIFE OF DAWIT - TRAILER",
-
-                    "The official Life of Dawit trailer is coming soon."
-
-                );
-
-            }
-        );
-
-    }
-
-
-    /* =====================================================
-       LOD ORIGINS - TRAILER
-       ===================================================== */
-
-    if (originsTrailerButton) {
-
-        originsTrailerButton.addEventListener(
-            "click",
-            function () {
-
-                openGameModal(
-
-                    "LOD ORIGINS - TRAILER",
-
-                    "The official Life of Dawit: Origins trailer is coming soon. Stay tuned!"
-
-                );
-
-            }
-        );
-
-    }
-
-
-    /* =====================================================
-       CLOSE BUTTONS
-       ===================================================== */
-
-    closeModalButton.addEventListener(
-        "click",
-        closeGameModal
-    );
-
-    modalOkay.addEventListener(
-        "click",
-        closeGameModal
-    );
-
-
-    /* =====================================================
-       CLICK OUTSIDE MODAL
-       ===================================================== */
-
-    gameModal.addEventListener(
-        "click",
-        function (event) {
-
-            if (
-                event.target === gameModal
-            ) {
-
-                closeGameModal();
-
-            }
-
-        }
-    );
-
-
-    /* =====================================================
-       KEYBOARD CONTROLS
-       ===================================================== */
-
-    document.addEventListener(
-        "keydown",
-        function (event) {
-
-            if (gameModal.hidden) {
-                return;
-            }
-
-            /*
-             * Escape schliesst den Dialog.
-             */
-
-            if (event.key === "Escape") {
-
-                closeGameModal();
-
-                return;
-
-            }
-
-            /*
-             * Fokus innerhalb des Dialogs halten.
-             */
-
-            if (event.key === "Tab") {
-
-                const first =
-                    closeModalButton;
-
-                const last =
-                    modalOkay;
-
-                if (
-                    event.shiftKey &&
-                    document.activeElement === first
-                ) {
-
-                    event.preventDefault();
-
-                    last.focus();
-
-                }
-
-                else if (
-                    !event.shiftKey &&
-                    document.activeElement === last
-                ) {
-
-                    event.preventDefault();
-
-                    first.focus();
-
-                }
-
-            }
-
-        }
-    );
-
-}
-
-
-/* =========================================================
-   IMAGE ERROR HANDLING
+   5. IMAGE ERROR HANDLING
    ========================================================= */
 
 function initializeImageErrorHandling() {
+
+    /*
+     * Relevante Bilder überwachen.
+     */
 
     const images =
         document.querySelectorAll(
@@ -662,6 +469,10 @@ function initializeImageErrorHandling() {
         );
 
     images.forEach((image) => {
+
+        /*
+         * Doppelte Event-Listener verhindern.
+         */
 
         if (
             image.dataset.errorHandler === "true"
@@ -672,6 +483,10 @@ function initializeImageErrorHandling() {
         }
 
         image.dataset.errorHandler = "true";
+
+        /*
+         * Fehler beim Laden protokollieren.
+         */
 
         image.addEventListener(
             "error",
@@ -684,6 +499,10 @@ function initializeImageErrorHandling() {
 
             }
         );
+
+        /*
+         * Bereits fehlgeschlagene Bilder erkennen.
+         */
 
         if (
             image.complete &&
@@ -703,8 +522,13 @@ function initializeImageErrorHandling() {
 
 
 /* =========================================================
-   DOM READY
+   6. DOM READY
    ========================================================= */
+
+/*
+ * Funktioniert sowohl mit defer als auch
+ * beim Laden am Ende des Body.
+ */
 
 if (document.readyState === "loading") {
 
