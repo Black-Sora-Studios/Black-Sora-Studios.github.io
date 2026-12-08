@@ -1,7 +1,7 @@
 /* =========================================================
    BLACK SORA STUDIOS
    MAIN JAVASCRIPT CONTROLLER
-   VERSION 8.1
+   VERSION 9.0
 
    Datei: js/main.js
 
@@ -12,15 +12,14 @@
    4. Kirschblüten erzeugen
    5. LOD Trailer
    6. LOD Origins Trailer
-   7. LOD Origins Download-Hinweis
-   8. Dialogfenster und Tastatursteuerung
-   9. Bildfehler erkennen
+   7. Dialogfenster und Tastatursteuerung
+   8. Bildfehler erkennen
 
-   LOD 1.0 Download:
-   Direkter GitHub-Release-Link in index.html
+   Beide Game-Downloads erfolgen direkt
+   über GitHub-Release-Links in index.html.
 
-   Intro:
-   Wird separat durch js/intro.js gesteuert.
+   Die Introanimation wird separat
+   durch js/intro.js gesteuert.
    ========================================================= */
 
 "use strict";
@@ -66,31 +65,6 @@ const BLACK_SORA_CONFIG = {
 
         maximumDelay: 24
 
-    },
-
-    games: {
-
-        lod: {
-
-            name: "Life of Dawit",
-
-            version: "1.0",
-
-            status: "Released",
-
-            releaseUrl:
-                "https://github.com/Black-Sora-Studios/LOD/releases/tag/v1.0.0"
-
-        },
-
-        origins: {
-
-            name: "Life of Dawit: Origins",
-
-            status: "In Development"
-
-        }
-
     }
 
 };
@@ -103,7 +77,7 @@ const BLACK_SORA_CONFIG = {
 function initializeBlackSoraStudios() {
 
     console.info(
-        "[Black Sora Studios] Initializing V8.1..."
+        "[Black Sora Studios] Initializing V9..."
     );
 
     initializeMoonTheme();
@@ -115,7 +89,7 @@ function initializeBlackSoraStudios() {
     initializeImageErrorHandling();
 
     console.info(
-        "[Black Sora Studios] V8.1 initialized."
+        "[Black Sora Studios] V9 initialized."
     );
 
 }
@@ -429,29 +403,14 @@ function initializeGameModal() {
 
 
     /* =====================================================
-       LIFE OF DAWIT
+       TRAILER BUTTONS
        ===================================================== */
 
     const lodTrailerButton =
         document.getElementById("lodTrailerButton");
 
-    /*
-     * Kein lodDownloadButton mehr erforderlich.
-     *
-     * Der Download erfolgt direkt über den
-     * GitHub-Link in index.html.
-     */
-
-
-    /* =====================================================
-       LOD ORIGINS
-       ===================================================== */
-
     const originsTrailerButton =
         document.getElementById("trailerButton");
-
-    const originsDownloadButton =
-        document.getElementById("downloadButton");
 
 
     /* =====================================================
@@ -580,31 +539,7 @@ function initializeGameModal() {
 
                     "LOD ORIGINS - TRAILER",
 
-                    "The official Life of Dawit: Origins trailer is currently being prepared. Stay tuned!"
-
-                );
-
-            }
-        );
-
-    }
-
-
-    /* =====================================================
-       LOD ORIGINS - DOWNLOAD
-       ===================================================== */
-
-    if (originsDownloadButton) {
-
-        originsDownloadButton.addEventListener(
-            "click",
-            function () {
-
-                openGameModal(
-
-                    "LOD ORIGINS - DOWNLOAD",
-
-                    "Life of Dawit: Origins is currently in development. The Windows download will be available after release."
+                    "The official Life of Dawit: Origins trailer is coming soon. Stay tuned!"
 
                 );
 
