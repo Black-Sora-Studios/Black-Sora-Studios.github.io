@@ -1570,3 +1570,130 @@ footer {
     }
 
 }
+
+/* ==========================================
+   BLACK SORA STUDIOS V9.5
+   CINEMATIC INTRO - SILVER GLOW
+   ========================================== */
+
+/* Intro-Hintergrund */
+
+#intro {
+    background:
+        radial-gradient(
+            ellipse at center,
+            #242630 0%,
+            #101116 40%,
+            #000000 80%
+        );
+}
+
+/* Weisser Lichtschein hinter dem Logo */
+
+#intro::before {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: min(700px, 95vw);
+    height: min(500px, 65vh);
+
+    transform: translate(-50%, -55%);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(245, 248, 255, 0.28) 0%,
+            rgba(210, 220, 240, 0.15) 35%,
+            transparent 75%
+        );
+
+    filter: blur(35px);
+
+    pointer-events: none;
+
+    animation:
+        introGlowPulse 4s ease-in-out infinite;
+}
+
+/* Logo ueber dem Lichtschein */
+
+.intro-logo {
+    position: relative;
+    z-index: 2;
+
+    filter:
+        drop-shadow(0 0 15px rgba(255, 255, 255, 0.7))
+        drop-shadow(0 0 35px rgba(220, 230, 255, 0.5));
+}
+
+/* Bestehende Logoanimation mit staerkerem Glow */
+
+@keyframes logoReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+        filter: blur(15px);
+    }
+
+    60% {
+        opacity: 1;
+        filter:
+            drop-shadow(
+                0 0 20px rgba(255, 255, 255, 0.6)
+            );
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+
+        filter:
+            drop-shadow(
+                0 0 12px rgba(255, 255, 255, 0.95)
+            )
+            drop-shadow(
+                0 0 35px rgba(220, 230, 255, 0.7)
+            )
+            drop-shadow(
+                0 0 65px rgba(180, 200, 255, 0.35)
+            );
+    }
+}
+
+/* Sanft pulsierender Lichtschein */
+
+@keyframes introGlowPulse {
+    0%, 100% {
+        opacity: 0.65;
+        transform:
+            translate(-50%, -55%)
+            scale(0.95);
+    }
+
+    50% {
+        opacity: 1;
+        transform:
+            translate(-50%, -55%)
+            scale(1.08);
+    }
+}
+
+/* Intro-Text ueber dem Glow */
+
+.intro-title,
+.intro-subtitle {
+    position: relative;
+    z-index: 2;
+}
+
+/* Barrierefreiheit */
+
+@media (prefers-reduced-motion: reduce) {
+    #intro::before {
+        animation: none;
+    }
+}
